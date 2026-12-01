@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>G08 Presentation - Software Industry Salary Analysis (Detailed Speaker Script & Deck)</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; background: #f1f5f9; }
+  .slide { 
+    page-break-after: always; 
+    padding: 20px 26px 38px 26px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    min-height: 185mm; 
+    box-sizing: border-box; 
+    position: relative; 
+    background: #ffffff;
+    margin: 12px auto;
+    max-width: 1120px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  }
+  .slide:last-child { page-break-after: auto; }
+  .hdr { color: #b45309; font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ftr { position: absolute; bottom: 10px; left: 26px; right: 26px; font-size: 8.5pt; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 5px; }
+  h1 { font-size: 24pt; color: #0f172a; margin: 12px 0 6px; }
+  h2 { font-size: 15.5pt; color: #92400e; border-bottom: 2px solid #f59e0b; padding-bottom: 5px; margin: 6px 0 10px; }
+  ul { font-size: 10.5pt; line-height: 1.5; margin: 6px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fef3c7; border-left: 5px solid #d97706; padding: 9px 13px; font-size: 10pt; margin-top: 8px; border-radius: 4px; line-height: 1.45; }
+  .ne-yaptik { background: #eff6ff; border-left: 5px solid #2563eb; padding: 8px 12px; font-size: 10pt; margin: 6px 0 8px; border-radius: 4px; color: #1e3a8a; line-height: 1.45; }
+  .konusma-notu { background: #f0fdf4; border-left: 5px solid #16a34a; padding: 9px 13px; font-size: 9.8pt; margin-top: 10px; border-radius: 4px; color: #14532d; line-height: 1.5; }
+  .grid2 { display: flex; gap: 18px; }
+  .col { flex: 1; }
+  .kpi-row { display: flex; gap: 10px; margin: 10px 0; }
+  .kpi { flex: 1; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; }
+  .kpi .lbl { font-size: 8pt; color: #64748b; text-transform: uppercase; }
+  .kpi .val { font-size: 13.5pt; font-weight: 700; color: #0f172a; margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.2pt; }
+  th { background: #1e293b; color: #fff; padding: 6px 7px; text-align: left; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 5px 7px; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+  @media print {
+    body { background: #ffffff; }
+    .slide { margin: 0; border: none; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <div class="slide">
+    <div class="hdr">Mersin University · Management Information Systems · 2026–2027 Fall · P8 / G08</div>
+    <h1 style="margin-top:20px;">Software Industry Salary Analysis</h1>
+    <p style="font-size:14pt; color:#475569; margin-bottom:14px;">HR Compensation Band Decision System Based on Regression, Classification, SHAP, and PPP</p>
+    <div class="box"><strong>Scenario:</strong> The HR Director of a 200-employee software company in İzmir wants to establish a competitive compensation band to retain senior developers who are leaving for international remote roles.</div>
+    <div class="kpi-row" style="margin-top:16px;">
+      <div class="kpi"><div class="lbl">Raw Survey Data</div><div class="val">49,191 Respondents</div></div>
+      <div class="kpi"><div class="lbl">Clean Analytical Data</div><div class="val">20,747 Records (TR: 149)</div></div>
+      <div class="kpi"><div class="lbl">Best Regression (R²)</div><div class="val">0.6816 (GBM)</div></div>
+      <div class="kpi"><div class="lbl">Recommended Senior Band</div><div class="val">$50.5k – $72.0k</div></div>
+    </div>
+    <div class="konusma-notu"><strong>Opening Script:</strong> Hello everyone, I am Yalçın Dirican, and together with my teammate Arda Satıcı, we will present our G08 project titled <em>"Software Industry Salary Analysis and HR Compensation Band Decision System."</em> Addressing the senior developer attrition faced by a mid-sized software company in İzmir, we enriched over 49,000 global survey responses with World Bank Purchasing Power Parity (PPP) data, built machine learning regression and classification models, and formulated a data-driven compensation band recommendation for executive management.</div>
+    <div class="ftr"><span>Arda Satıcı (24430040003) &amp; Yalçın Dirican (24430040029)</span><span>December 2, 2026 · Slide 1 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <div class="hdr">Section 1 · Business Problem & Research Questions (Arda Satıcı)</div>
+    <h2>HR Scenario and Key Questions for Management</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> At the outset of the project, we translated the senior developer attrition experienced by the İzmir-based software company into a quantitative HR problem. We defined the core compensation band question required by decision-makers alongside two original research questions to deepen our analysis.</div>
+    <ul>
+      <li><strong>Company Context:</strong> An İzmir-based software company with 200 employees is losing its <strong>senior developers (5+ years of experience)</strong> to remote job offers from European and US-based firms.</li>
+      <li><strong>Core Problem:</strong> There is a substantial nominal USD gap between the local salary market and the global remote market; however, cost-of-living differences (Purchasing Power Parity - PPP) partially offset this disparity.</li>
+    </ul>
+    <div class="grid2" style="margin-top:8px;">
+      <div class="col box">
+        <strong>Primary Question for Management:</strong><br>
+        Within what <strong>numerical salary band</strong> should the company's compensation for senior developers fall to remain competitive against remote alternatives?
+      </div>
+      <div class="col box">
+        <strong>Our Original Research Questions:</strong><br>
+        1. What is the <strong>remote work premium</strong> in Turkey?<br>
+        2. Do developers who use <strong>AI tools</strong> earn higher salaries?
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> The post-pandemic globalization of remote work has created a severe talent retention crisis for local software firms. Our 200-employee company in İzmir is losing its senior developers with 5 or more years of experience to foreign employers. However, there is a critical economic nuance here: while the company cannot match European nominal dollar salaries one-to-one, combining Turkey's cost-of-living advantage (PPP) with a well-calibrated USD-indexed compensation band can halt this talent drain. Accordingly, we aimed both to provide management with a concrete compensation range and to measure the remote work premium and the true salary impact of AI tool adoption in Turkey.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 2 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+    <div class="hdr">Section 1 · Data Acquisition & Enrichment (Arda Satıcı)</div>
+    <h2>Data Sources: Stack Overflow 2025 + World Bank</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> To collect global developer compensation data, we downloaded the Stack Overflow 2025 survey via Python <code>requests</code>. To account for cross-country cost-of-living differences, we retrieved Purchasing Power Parity (PPP) and GDP per capita metrics from the World Bank via <code>wbgapi</code> and merged both tables by country name.</div>
+    <div class="grid2">
+      <div class="col">
+        <ul>
+          <li><strong>Primary Dataset:</strong> Official Stack Overflow Developer Survey 2025 archive (<code>2025/results.csv</code>), downloaded via Python <code>requests</code> and verified with <code>zipfile</code> (<strong>49,191 rows, 172 columns</strong>).</li>
+          <li><strong>Data Enrichment:</strong> Retrieved <strong>266 economies</strong> from the World Bank WDI API using <code>wbgapi</code>:
+            <ul>
+              <li><code>PA.NUS.PPP</code> (PPP conversion factor)</li>
+              <li><code>NY.GDP.PCAP.CD</code> (GDP per capita, Nominal USD)</li>
+              <li><code>NY.GDP.PCAP.PP.CD</code> (GDP per capita, PPP Int$)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="box">
+          <strong>Why Did We Use a Direct PPP Multiplier?</strong><br>
+          <code>ConvertedCompYearly</code> in the survey is already in nominal USD. To adjust for local price levels:<br>
+          <code>PPP_Multiplier = GDP_PPP / GDP_USD</code><br>
+          (For Turkey: <code>45,288 / 18,599 ≈ 2.435</code>)<br>
+          <code>Salary_PPP = Salary_USD × PPP_Multiplier</code>
+        </div>
+        <ul style="margin-top:6px;">
+          <li>Country naming discrepancies (<code>Turkey → Turkiye</code>, <code>United States of America → United States</code>) were standardized via a mapping dictionary.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> We built our data architecture on two primary sources. First, we extracted the Stack Overflow 2025 survey comprising 49,191 respondents and 172 variables. However, comparing salaries across countries strictly in nominal USD is misleading, because $100,000 in the US does not provide the same standard of living as $100,000 in Turkey. Therefore, we integrated macroeconomic indicators for 266 countries via the World Bank API. By dividing GDP per capita (PPP) by nominal GDP per capita, we derived a country-specific <strong>PPP Multiplier</strong> (~2.435 for Turkey), enabling us to scientifically measure real local purchasing power in International Dollars (Int$).</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 3 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+    <div class="hdr">Section 2 · Data Cleaning & Feature Engineering (Arda Satıcı)</div>
+    <h2>Step-by-Step Data Cleaning and Multi-Select Encoding</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> From the 49,191 raw survey records, we filtered out missing salaries, students/retirees, and erroneous outliers using an intra-regional IQR method, resulting in 20,747 clean records. We then parsed semicolon-delimited language, database, cloud, and framework columns into 54 binary (0/1) features for machine learning.</div>
+    <table class="dataframe">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Remaining Rows</th>
+          <th>Turkey Rows</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Raw Data (2025)</td><td>49,191</td><td>295</td><td>Stack Overflow 2025 raw survey</td></tr>
+        <tr><td>2. Valid Salary Reported</td><td>23,947</td><td>188</td><td>ConvertedCompYearly &gt; 0</td></tr>
+        <tr><td>3. Active Workforce Filter</td><td>22,550</td><td>176</td><td>Employed or Freelance/Self-employed</td></tr>
+        <tr><td>4. Reasonable Salary Bounds ($3k–$550k)</td><td>21,421</td><td>151</td><td>Removal of extreme erroneous entries</td></tr>
+        <tr><td>5. Intra-Regional Log-Salary IQR Cleaning</td><td>20,747</td><td>149</td><td>Region-specific log10(USD) IQR outlier removal</td></tr>
+        <tr><td>6. Enriched Final Dataset</td><td>20,747</td><td>149</td><td>85 total columns (including 54 binary skill indicators)</td></tr>
+      </tbody>
+    </table>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> To ensure robust machine learning performance, we executed a rigorous data cleaning pipeline. Starting from 49,191 raw records, we excluded respondents without salary disclosures as well as students and retirees. Rather than imposing a single global cutoff that could distort emerging markets, we applied an <strong>Intra-Regional Log-Salary IQR (Interquartile Range)</strong> filter—preserving realistic lower salaries in developing economies while eliminating corrupted outliers. Finally, we decomposed multi-select columns for programming languages, databases, cloud platforms, and web frameworks into <strong>54 binary (0/1) technical skill features</strong>.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 4 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide">
+    <div class="hdr">Section 3 · Exploratory Data Analysis (Arda Satıcı)</div>
+    <h2>Turkey vs. Europe and Peer-Income Economies</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> We benchmarked developer salaries in Turkey—both in nominal USD and World Bank PPP (purchasing power)—against European averages and peer-income countries such as Brazil and Mexico.</div>
+    <div class="grid2">
+      <div class="col">
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Country</th><th>N</th><th>Median USD</th><th>Median PPP (Int$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>USA</td><td>4,626</td><td>$150,000</td><td>150,000 Int$</td></tr>
+            <tr><td>United Kingdom</td><td>1,367</td><td>$95,299</td><td>106,888 Int$</td></tr>
+            <tr><td>Germany</td><td>1,884</td><td>$87,011</td><td>108,456 Int$</td></tr>
+            <tr><td>Netherlands</td><td>562</td><td>$81,210</td><td>96,239 Int$</td></tr>
+            <tr><td>Romania</td><td>178</td><td>$68,924</td><td>155,644 Int$</td></tr>
+            <tr><td>Poland</td><td>519</td><td>$65,496</td><td>125,054 Int$</td></tr>
+            <tr><td>Turkey</td><td>149</td><td>$37,872</td><td>92,216 Int$</td></tr>
+            <tr><td>Mexico</td><td>164</td><td>$35,924</td><td>66,907 Int$</td></tr>
+            <tr><td>Brazil</td><td>559</td><td>$32,767</td><td>71,672 Int$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col">
+        <ul>
+          <li><strong>Nominal USD Comparison:</strong> Turkey's median (<strong>$37,872</strong>) aligns with peer-income economies like Mexico ($35,924) and Brazil ($32,767), trailing Eastern Europe (Poland $65,496, Romania $68,924).</li>
+          <li><strong>PPP (Purchasing Power) Insight:</strong> When adjusted for local price levels, Turkey's median rises to <strong>92,216 Int$</strong>, closely approaching the Netherlands (96,239 Int$) and the Western/Northern European average (99,780 Int$).</li>
+          <li><strong>HR Takeaway:</strong> Although local purchasing power is strong, global remote jobs offer nominal hard-currency income, driving local talent attrition.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> This table reveals a striking economic reality: in nominal USD terms, Turkey's median salary ($37,872) sits alongside emerging economies like Mexico and Brazil, roughly half that of Western Europe. However, once we apply the World Bank PPP multiplier to measure local purchasing power, the picture shifts dramatically—a developer in Turkey reaches a median purchasing power of <strong>92,216 International Dollars</strong>, nearly matching the standard of living of a peer in the Netherlands (96,239 Int$). This insight is foundational for our HR strategy: developers living in Turkey who earn competitive USD-indexed compensation can enjoy a higher standard of living than in Western Europe.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 5 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide">
+    <div class="hdr">Section 3 · Exploratory Data Analysis (Arda Satıcı)</div>
+    <h2>Salary Breakdown by Experience and Developer Role</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> Using interactive Plotly visualizations, we analyzed how experience progression (Junior → Mid → Senior → Lead) multiplies compensation in Turkey and identified the highest-paying developer roles globally.</div>
+    <div class="grid2">
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">Experience Tiers in Turkey</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Experience Band</th><th>N</th><th>Median USD</th><th>Median PPP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0–2 Years (Junior)</td><td>13</td><td>$15,149</td><td>36,887 Int$</td></tr>
+            <tr><td>3–5 Years (Mid)</td><td>34</td><td>$27,609</td><td>67,225 Int$</td></tr>
+            <tr><td>6–10 Years (Senior)</td><td>44</td><td>$43,931</td><td>106,969 Int$</td></tr>
+            <tr><td>10+ Years (Lead/Staff)</td><td>58</td><td>$50,496</td><td>122,955 Int$</td></tr>
+          </tbody>
+        </table>
+        <div class="box" style="margin-top:6px;">In Turkey, transitioning from Junior (0–2 yrs) to Senior/Lead (10+ yrs) multiplies median salary by <strong>3.3x</strong> ($15,149 → $50,496).</div>
+      </div>
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">Top 8 Global Roles (Median USD &amp; PPP)</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Developer Role</th><th>N</th><th>Median USD</th><th>Median PPP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Engineering manager</td><td>666</td><td>$129,933</td><td>162,004 Int$</td></tr>
+            <tr><td>Architect, software/solutions</td><td>1,508</td><td>$104,413</td><td>140,894 Int$</td></tr>
+            <tr><td>Developer, back-end</td><td>3,519</td><td>$81,870</td><td>120,000 Int$</td></tr>
+            <tr><td>Developer, embedded</td><td>702</td><td>$81,685</td><td>103,338 Int$</td></tr>
+            <tr><td>Developer, mobile</td><td>667</td><td>$77,730</td><td>117,896 Int$</td></tr>
+            <tr><td>Developer, desktop/enterprise</td><td>1,024</td><td>$77,000</td><td>101,225 Int$</td></tr>
+            <tr><td>Developer, full-stack</td><td>6,674</td><td>$75,410</td><td>100,000 Int$</td></tr>
+            <tr><td>Developer, front-end</td><td>948</td><td>$69,609</td><td>102,307 Int$</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> Looking at experience tiers in Turkey, we observe a steep compensation growth curve: Junior developers with 0–2 years of experience earn a median of $15,149, rising to $43,931 for Senior developers (6–10 years) and $50,496 for Lead/Staff engineers (10+ years)—a 3.3-fold increase. Globally, roles requiring technical leadership and system architecture—such as <em>Engineering Manager</em> ($129,933) and <em>Solutions Architect</em> ($104,413)—command the highest salaries, while among core engineering tracks, Back-end ($81,870) and Embedded developers out-earn Front-end and Full-stack counterparts.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 6 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide">
+    <div class="hdr">Section 3 · Original Research Question 1 (Arda Satıcı)</div>
+    <h2>What Is the Remote Work Premium in Turkey?</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> We segmented developers in Turkey by work arrangement (In-person, Hybrid, Remote) to quantify the net compensation premium generated by remote work across both the overall sample and senior (5+ years) developers.</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">TR In-Person (N=27)</div><div class="val">$25,248</div></div>
+      <div class="kpi"><div class="lbl">TR Hybrid (N=38)</div><div class="val">$40,397</div></div>
+      <div class="kpi"><div class="lbl">TR Remote (N=69)</div><div class="val">$42,416</div></div>
+      <div class="kpi"><div class="lbl">Overall Remote Premium</div><div class="val">+68.0%</div></div>
+    </div>
+    <ul>
+      <li><strong>Full Turkey Sample:</strong> Remote workers earn a median salary of $42,416, which is <strong>68.0% higher</strong> than full-time on-site office workers ($25,248). Hybrid arrangements also offer a substantial premium (+60.0%) over on-site roles.</li>
+      <li><strong>Senior Developers (5+ Years of Experience):</strong>
+        <ul>
+          <li>In-person / Hybrid Senior Median (N=46): <strong>$35,852</strong></li>
+          <li>Remote Senior Median (N=53): <strong>$50,496</strong> → <strong>+40.8% Remote Work Premium!</strong></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> For our first original research question—<em>"What is the remote work premium in Turkey?"</em>—we found a clear quantitative answer. Across Turkey, fully remote developers earn a median of $42,416 compared to $25,248 for full-time on-site staff, representing a massive <strong>+68.0% remote premium</strong>. Focusing specifically on our target group of senior developers (5+ years), those working on-site or hybrid earn a median of $35,852, whereas remote senior developers reach <strong>$50,496 (+40.8% premium)</strong>. This statistically proves why our İzmir company cannot retain senior engineers using traditional local on-site salary benchmarks.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 7 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide">
+    <div class="hdr">Section 3 · Original Research Question 2 (Arda Satıcı)</div>
+    <h2>Do Developers Using AI Tools Earn Higher Salaries?</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> We compared median salaries and median years of experience across AI tool usage frequencies, uncovering the underlying experience confounding effect behind the misleading raw figures.</div>
+    <table>
+      <tr><th>AI Tool Usage Frequency (Global)</th><th>Respondent Count (N)</th><th>Median Salary (USD)</th><th>Median Experience (Years)</th></tr>
+      <tr><td>No, and I don't plan to</td><td>2,944</td><td>$84,922</td><td>13.0 yrs</td></tr>
+      <tr><td>No, but I plan to soon</td><td>933</td><td>$84,568</td><td>15.0 yrs</td></tr>
+      <tr><td>Yes, monthly or infrequently</td><td>2,723</td><td>$83,531</td><td>12.0 yrs</td></tr>
+      <tr><td>Yes, weekly</td><td>3,720</td><td>$81,210</td><td>12.0 yrs</td></tr>
+      <tr><td>Yes, daily</td><td>9,897</td><td>$80,113</td><td>11.0 yrs</td></tr>
+    </table>
+    <div class="box">
+      <strong>Key Finding — Experience Confounding Effect (Simpson's Paradox):</strong> In raw medians, daily AI users ($80,113) appear to earn less than non-users ($84,922). However, this is because <strong>younger, less-experienced developers (median 11 years) adopt AI tools more rapidly</strong>. Once country and experience are controlled for in our regression model, AI usage alone does not produce a major salary jump; rather, cloud infrastructure, architecture, and seniority drive compensation.
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation:</strong> In our second research question, we uncovered a textbook example of <strong>Simpson's Paradox</strong>. At first glance, developers using AI tools daily appear to earn a lower median salary ($80,113) than those who never use AI ($84,922). However, inspecting the rightmost column resolves this paradox: daily AI adopters are younger and less experienced (median 11 years), whereas non-adopters tend to be older, more senior engineers (13–15 years). When we hold country and experience constant in our multivariate regression model, AI usage alone does not generate a significant wage premium; true compensation gains come from combining seniority with cloud and architectural expertise.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 8 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="slide">
+    <div class="hdr">Section 4 · Modeling - Regression (Yalçın Dirican)</div>
+    <h2>Log(Salary) Regression Models and Performance</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> Using country, experience, role, work arrangement, and 54 skill variables, we trained 4 regression models to predict log annual salary and evaluated them on the test set using RMSE, MAE, and R².</div>
+    <ul>
+      <li><strong>Target Variable &amp; Validation:</strong> Applied <code>Log_Salary_USD = log1p(ConvertedCompYearly)</code> to normalize the right-skewed salary distribution. Implemented a region-stratified <strong>80% Train / 20% Test</strong> split with a leakage-free <code>Pipeline</code> (StandardScaler + One-Hot Encoding).</li>
+    </ul>
+    <table class="dataframe data-table">
+      <thead>
+        <tr><th>Model</th><th>RMSE (Log)</th><th>MAE (Log)</th><th>R² Score</th><th>MAE (USD)</th><th>RMSE (USD)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline (Median)</td><td>0.8682</td><td>0.6314</td><td>-0.0287</td><td>$48,679</td><td>$68,580</td></tr>
+        <tr><td>Ridge Regression</td><td>0.5068</td><td>0.3628</td><td>0.6495</td><td>$28,953</td><td>$45,951</td></tr>
+        <tr><td>Random Forest</td><td>0.4912</td><td>0.3439</td><td>0.6707</td><td>$27,887</td><td>$44,960</td></tr>
+        <tr><td><strong>Gradient Boosting</strong></td><td><strong>0.4830</strong></td><td><strong>0.3313</strong></td><td><strong>0.6816</strong></td><td><strong>$26,746</strong></td><td><strong>$43,567</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="konusma-notu"><strong>Detailed Explanation (Yalçın Dirican):</strong> Moving into the modeling phase, we first built regression models to predict a developer's continuous annual compensation. Because real-world salary distributions are heavily right-skewed, we applied a logarithmic transformation (<code>log1p</code>) to stabilize variance and measure proportional errors. To prevent data leakage, we used a region-stratified 80/20 train-test split inside a unified preprocessing pipeline. Comparing four models: the median Baseline produced an MAE of $48,679, while linear Ridge Regression lifted R² to 0.6495. Transitioning to tree-based ensembles captured non-linear feature interactions, with <strong>Gradient Boosting</strong> achieving the best performance at <strong>0.6816 R²</strong>—explaining ~68% of test variance and reducing dollar MAE to $26,746, a <strong>45% error reduction</strong> over the baseline.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 9 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 10 -->
+  <div class="slide">
+    <div class="hdr">Section 4 · Modeling - Classification (Yalçın Dirican)</div>
+    <h2>Salary Band Classification (Low / Medium / High)</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> We discretized global salaries into three balanced classes—Low, Medium, and High—based on tertiles and trained classification models to predict which compensation tier a developer falls into.</div>
+    <ul>
+      <li><strong>Class Thresholds (Tertiles):</strong> <code>Low ≤ $60,000</code> · <code>Medium: $60,001 – $108,913</code> · <code>High &gt; $108,913</code>.</li>
+    </ul>
+    <table class="dataframe data-table">
+      <thead>
+        <tr><th>Model</th><th>Accuracy</th><th>F1_Weighted</th><th>F1_Macro</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline (Most Frequent)</td><td>0.3195 (31.95%)</td><td>0.1547</td><td>0.1614</td></tr>
+        <tr><td><strong>Logistic Regression</strong></td><td><strong>0.7034 (70.34%)</strong></td><td><strong>0.7036</strong></td><td><strong>0.7036</strong></td></tr>
+        <tr><td>Random Forest Clf</td><td>0.6882 (68.82%)</td><td>0.6894</td><td>0.6894</td></tr>
+        <tr><td>Gradient Boosting Clf</td><td>0.6978 (69.78%)</td><td>0.7000</td><td>0.7001</td></tr>
+      </tbody>
+    </table>
+    <div class="konusma-notu"><strong>Detailed Explanation (Yalçın Dirican):</strong> Next, we reframed the problem into a 3-class <strong>classification</strong> task that HR teams can directly operationalize when structuring pay grades. By splitting global compensation into tertiles, we defined Low (≤$60k), Medium ($60k–$108.9k), and High (>$108.9k) salary bands. Notably, while Gradient Boosting excelled in regression, <strong>Logistic Regression achieved the highest classification performance with 70.34% accuracy and a 0.7036 F1 score</strong>, outperforming tree ensembles. This occurs because in high-dimensional, sparse One-Hot encoded feature spaces (spanning 54 technical skills and country indicators), L2-regularized linear decision boundaries separate classes reliably without overfitting to rare skill combinations.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 10 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 11 -->
+  <div class="slide">
+    <div class="hdr">Section 4 · Feature Importance & SHAP (Yalçın Dirican)</div>
+    <h2>Top Salary-Boosting Skills and SHAP Explanations</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> Holding all other variables constant, we quantified the percentage salary impact of individual programming languages and cloud tools via Ridge coefficients, and explained Gradient Boosting predictions using <code>SHAP TreeExplainer</code>.</div>
+    <div class="grid2">
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">Ridge Ceteris-Paribus % Salary Effect</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Technical Skill</th><th>Ridge Log Coef</th><th>% Salary Effect</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>db_Elasticsearch</td><td>0.0873</td><td>+9.12%</td></tr>
+            <tr><td>plat_Kubernetes</td><td>0.0796</td><td>+8.28%</td></tr>
+            <tr><td>plat_Homebrew</td><td>0.0779</td><td>+8.10%</td></tr>
+            <tr><td>db_Dynamodb</td><td>0.0725</td><td>+7.52%</td></tr>
+            <tr><td>plat_Amazon_Web_Services_AWS</td><td>0.0712</td><td>+7.38%</td></tr>
+            <tr><td>lang_TypeScript</td><td>0.0697</td><td>+7.21%</td></tr>
+            <tr><td>db_Redis</td><td>0.0684</td><td>+7.08%</td></tr>
+            <tr><td>lang_Rust</td><td>0.0535</td><td>+5.49%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">SHAP (TreeExplainer - Mean |SHAP|)</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Feature</th><th>Mean |SHAP|</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>num__WB_GDP_PCAP_USD (Country GDP)</td><td>0.377479</td></tr>
+            <tr><td>num__Exp_Years (Years of Experience)</td><td>0.202962</td></tr>
+            <tr><td>num__PPP_Multiplier</td><td>0.047570</td></tr>
+            <tr><td>skills__lang_PHP</td><td>0.031989</td></tr>
+            <tr><td>cat__Remote_Group_In-person</td><td>0.031853</td></tr>
+            <tr><td>cat__OrgSize_Less than 20 employees</td><td>0.029904</td></tr>
+            <tr><td>skills__plat_Amazon_Web_Services_AWS</td><td>0.029204</td></tr>
+            <tr><td>skills__plat_Kubernetes</td><td>0.027786</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation (Yalçın Dirican):</strong> For HR executives to trust machine learning recommendations, model decisions must be transparent rather than a black box. On the left, holding country, experience, and role constant (<em>ceteris paribus</em>), Ridge coefficients show that scalable cloud and infrastructure skills yield substantial wage premiums—led by <strong>Elasticsearch (+9.12%), Kubernetes (+8.28%), DynamoDB (+7.52%), and AWS (+7.38%)</strong>. On the right, <strong>SHAP TreeExplainer</strong> values for our Gradient Boosting model confirm that the two dominant macro drivers of salary are national GDP per capita (0.377) and years of experience (0.203), followed by the negative downward pressure of on-site work and the positive lift from AWS and Kubernetes.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 11 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 12 -->
+  <div class="slide">
+    <div class="hdr">Section 5 · Streamlit Decision Support Interface (Yalçın Dirican)</div>
+    <h2>4-Tab Interactive Application and Live Demo</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> We serialized our top-performing models (<code>model.joblib</code>) and cleaned dataset into a 4-tab Streamlit web application, enabling HR directors and developers to run real-time compensation scenarios.</div>
+    <ul>
+      <li><strong>Tab 1 — 📊 Salary Dashboard:</strong> Nominal USD and PPP distributions alongside dynamic KPI cards filtered by country, role, and work arrangement.</li>
+      <li><strong>Tab 2 — 🌍 Country Benchmark &amp; Prediction:</strong> Predicted salary range, salary band class probabilities, and a 7-country comparison chart for any user-specified profile.</li>
+      <li><strong>Tab 3 — 🚀 Signature Feature (Skill Simulation):</strong> <em>"How much would my salary change if I added this skill?"</em> — real-time model prediction, Ridge marginal lift, and SHAP waterfall plot when adding Kubernetes, AWS, Go, etc.</li>
+      <li><strong>Tab 4 — 🏢 HR Recommendation, Models &amp; Ethics:</strong> Executive summary, model evaluation metrics, and ethical governance guidelines.</li>
+    </ul>
+    <div class="konusma-notu"><strong>Detailed Explanation (Yalçın Dirican):</strong> Rather than leaving our findings as a static report, we packaged our trained models via <code>joblib</code> into an interactive 4-tab Streamlit decision support app. Tab 1 provides a market overview dashboard, while Tab 2 benchmarks a given developer profile across 7 countries with class probability breakdowns. In our signature Tab 3, HR managers or engineers can simulate <em>"What happens to expected compensation if we add Kubernetes and AWS to this profile?"</em> and immediately inspect the underlying SHAP contribution chart. At the end of our presentation, we will demonstrate this live using a 7-year experienced remote Back-end developer profile in Turkey.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 12 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 13 -->
+  <div class="slide">
+    <div class="hdr">Section 6 · Quantitative Recommendation to Management (Yalçın Dirican)</div>
+    <h2>Compensation Band Proposal for the İzmir HR Director</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> Synthesizing our exploratory findings, PPP purchasing power metrics, and remote work premium analysis, we formulated a concrete numerical compensation band and workplace policy to retain senior developers in İzmir.</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">TR Senior On-Site/Hybrid</div><div class="val">$35,852</div></div>
+      <div class="kpi"><div class="lbl">TR Senior Remote</div><div class="val">$50,496</div></div>
+      <div class="kpi"><div class="lbl">TR Senior Q75 Threshold</div><div class="val">$72,000</div></div>
+      <div class="kpi"><div class="lbl">Western Europe Senior</div><div class="val">$87,011</div></div>
+    </div>
+    <div class="box">
+      <strong>Recommended Senior Compensation Band:</strong> Annual <strong>$50,500 – $72,000 USD</strong> (~$4,200 – $6,000 gross monthly equivalent) + <strong>Hybrid/Remote work flexibility</strong>.
+    </div>
+    <div class="konusma-notu"><strong>Detailed Explanation (Yalçın Dirican):</strong> Combining all our empirical findings, our concrete recommendation to the İzmir software company's executive team is to establish an annual compensation band of <strong>$50,500 to $72,000 USD</strong> (~$4,200–$6,000 gross monthly equivalent) for senior developers, paired with <strong>remote or hybrid work flexibility</strong>. Why this exact range? The $50,500 floor directly matches the median earnings of Turkey-based senior engineers working remotely for foreign firms ($50,496), neutralizing the primary financial incentive to leave. The $72,000 ceiling positions the firm in the top 25% (Q75) of the Turkish senior market. Crucially, in PPP terms, a developer in Turkey earning within this band achieves <strong>120,000 to 175,000 Int$</strong> in purchasing power—surpassing the average standard of living of senior engineers in Western Europe (106,157 Int$).</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis</span><span>Slide 13 / 14</span></div>
+  </div>
+
+  <!-- SLIDE 14 -->
+  <div class="slide">
+    <div class="hdr">Section 6 · Ethics, Limitations & Q&A (Arda & Yalçın)</div>
+    <h2>Ethical Evaluation, Biases, and Closing</h2>
+    <div class="ne-yaptik"><strong>What Did We Do in This Section?</strong> To ensure responsible real-world deployment of our model outputs, we examined survey sampling biases, exchange rate volatility, and ethical boundaries regarding sensitive demographic features.</div>
+    <ul>
+      <li><strong>Self-Selection &amp; Sampling Bias:</strong> The Stack Overflow survey is voluntary; English-speaking developers integrated into global networks are overrepresented, which may skew Turkish salary figures slightly above the broader local market average.</li>
+      <li><strong>Self-Reporting &amp; FX/Inflation Effects:</strong> Compensation figures are self-reported; during high-inflation periods, exchange rate fluctuations can distort nominal USD values (which our PPP adjustment helps stabilize).</li>
+      <li><strong>Responsible Use of Sensitive Variables:</strong> Variables such as age, education, and country must never be used for individual wage discrimination, but strictly for macroeconomic market benchmarking and equitable salary band design.</li>
+    </ul>
+    <div class="konusma-notu"><strong>Closing Script:</strong> Finally, to ensure our system adheres to responsible AI principles, we highlight three key limitations: self-selection bias toward globally connected developers in the Stack Overflow survey, currency volatility in self-reported USD figures, and the ethical governance of demographic variables. Features like country or age must never be used to justify individual pay disparities; rather, they should serve exclusively to design transparent, fair, and market-aligned compensation bands. Thank you for your attention—we are now ready to proceed to our live demo and answer your questions.</div>
+    <div class="ftr"><span>G08 Software Industry Salary Analysis · Deliverable Package: G08_MaasAnalizi</span><span>Slide 14 / 14</span></div>
+  </div>
+
+</body>
+</html>

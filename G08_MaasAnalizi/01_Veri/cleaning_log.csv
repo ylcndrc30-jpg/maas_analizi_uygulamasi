@@ -1,0 +1,8 @@
+Adim,Kalan_Satir,Turkiye_Satir,Aciklama
+1. Ham Veri (2025),49191,295,Stack Overflow 2025 ham anket
+2. Maaş Bilgisi Dolu,23947,188,ConvertedCompYearly > 0
+3. Aktif Çalışan Filtresi,22550,176,Employed veya Freelance/Self-employed
+4. Ülke Bilgisi Dolu,22550,176,Country != NaN
+5. Makul Maaş Sınırı ($3k-$550k),21421,151,Aşırı düşük/yüksek hatalı girişlerin elenmesi
+6. Bölge İçi Log-Maaş IQR Temizliği,20747,149,Her bölge için ayrı log10(USD) IQR uç değer temizliği
+7. Zenginleştirilmiş Final Veri,20747,149,Toplam 85 sütun (54 beceri 0/1 göstergesi dahil)

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>G08 Veri Kaynağı ve Birleştirme Özeti</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.5; }
+  .hdr { color: #b45309; font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.05em; }
+  h1 { font-size: 17pt; color: #0f172a; margin: 4px 0 14px; border-bottom: 3px solid #d97706; padding-bottom: 6px; }
+  h2 { font-size: 12pt; color: #92400e; margin: 14px 0 6px; }
+  ul { margin: 4px 0 10px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 9.5pt; }
+  .box { background: #fef3c7; border-left: 4px solid #d97706; padding: 10px 14px; margin-top: 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <div class="hdr">P8 / G08 · Yazılım Sektörü Maaş Analizi · Sunum Soru-Cevap Kartı</div>
+  <h1>Veri Kaynakları ve Birleştirme Özeti</h1>
+
+  <h2>1. Ana Veri Seti: Stack Overflow Developer Survey 2025</h2>
+  <ul>
+    <li><strong>Kaynak:</strong> Stack Overflow resmi geliştirici anketi (<code>survey.stackoverflow.co</code> / <code>StackExchange/Survey</code> GitHub arşivi — <code>2025/results.csv</code>).</li>
+    <li><strong>Yöntem:</strong> Python <code>requests</code> ile indirildi, <code>zipfile</code> ile arşivlenip doğrulandı (<code>01_Veri/veri_cekme.ipynb</code>).</li>
+    <li><strong>Boyut:</strong> Ham veri <strong>49.191 satır, 172 sütun</strong>. Temizleme sonrası <strong>20.747 satır, 85 sütun</strong> (Türkiye: <strong>149</strong>).</li>
+  </ul>
+
+  <h2>2. Zenginleştirme Kaynağı: Dünya Bankası (World Bank WDI)</h2>
+  <ul>
+    <li><strong>Kaynak:</strong> Dünya Bankası World Development Indicators (WDI) API'si.</li>
+    <li><strong>Yöntem:</strong> Python <code>wbgapi</code> kütüphanesi ile en güncel yıl verisi (<strong>266 ekonomi</strong>) çekildi.</li>
+    <li><strong>Göstergeler:</strong>
+      <code>PA.NUS.PPP</code> (Satın Alma Gücü Paritesi - SGP),
+      <code>NY.GDP.PCAP.CD</code> (Kişi Başı GSYİH - Nominal USD),
+      <code>NY.GDP.PCAP.PP.CD</code> (Kişi Başı GSYİH - SGP).
+    </li>
+  </ul>
+
+  <h2>3. İki Veri Nasıl Birleştirildi?</h2>
+  <ul>
+    <li>İki tablo <strong>ülke adına (<code>Country</code>)</strong> göre birleştirildi; isim farkları (<code>Turkey → Turkiye</code>, <code>United States of America → United States</code>, <code>Czech Republic → Czechia</code> vb.) sözlükle eşleştirildi.</li>
+    <li>Nominal USD maaşları (<code>ConvertedCompYearly</code>), ülkenin fiyat düzeyi oranıyla (<code>NY.GDP.PCAP.PP.CD / NY.GDP.PCAP.CD</code>; Türkiye için <strong>~2,435</strong>) çarpılarak SGP bazlı karşılaştırılabilir maaşa (<code>Maas_SGP</code>) dönüştürüldü.</li>
+  </ul>
+
+  <div class="box">
+    <strong>Özet Cümle (Sunumda Söylenecek):</strong> "Ana veriyi Stack Overflow 2025 resmi arşivinden <code>requests</code> ile (49.191 kişi), ülke ekonomisi ve satın alma gücü verilerini ise Dünya Bankası'ndan <code>wbgapi</code> ile çekip ülke adına göre birleştirdik."
+  </div>
+</body>
+</html>

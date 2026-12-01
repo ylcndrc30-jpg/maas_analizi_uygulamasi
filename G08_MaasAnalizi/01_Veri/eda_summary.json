@@ -1,0 +1,317 @@
+{
+  "region_stats": [
+    {
+      "Region_Group": "Kuzey Amerika",
+      "Kisi_Sayisi": 5436,
+      "Medyan_USD": 144540.0,
+      "Ortalama_USD": 154922.93910963944,
+      "Q25_USD": 100000.0,
+      "Q75_USD": 191000.0,
+      "Medyan_SGP": 145937.0,
+      "Ortalama_SGP": 158033.5412275757
+    },
+    {
+      "Region_Group": "Avrupa (Batı/Kuzey)",
+      "Kisi_Sayisi": 7962,
+      "Medyan_USD": 81210.0,
+      "Ortalama_USD": 89980.91685506154,
+      "Q25_USD": 58471.0,
+      "Q75_USD": 110214.0,
+      "Medyan_SGP": 99779.52306028365,
+      "Ortalama_SGP": 109173.27440585385
+    },
+    {
+      "Region_Group": "Avrupa (Doğu/Güney)",
+      "Kisi_Sayisi": 2446,
+      "Medyan_USD": 58007.0,
+      "Ortalama_USD": 64531.81439084219,
+      "Q25_USD": 35949.0,
+      "Q75_USD": 83022.5,
+      "Medyan_SGP": 117279.7052133639,
+      "Ortalama_SGP": 135196.4145623246
+    },
+    {
+      "Region_Group": "Diğer",
+      "Kisi_Sayisi": 3264,
+      "Medyan_USD": 40000.0,
+      "Ortalama_USD": 60331.37009803922,
+      "Q25_USD": 13815.25,
+      "Q75_USD": 86164.25,
+      "Medyan_SGP": 89752.16287296909,
+      "Ortalama_SGP": 124361.47046502806
+    },
+    {
+      "Region_Group": "Türkiye",
+      "Kisi_Sayisi": 149,
+      "Medyan_USD": 37872.0,
+      "Ortalama_USD": 46297.711409395975,
+      "Q25_USD": 21208.0,
+      "Q75_USD": 63120.0,
+      "Medyan_SGP": 92215.94485332354,
+      "Ortalama_SGP": 112732.02371577808
+    },
+    {
+      "Region_Group": "Benzer Gelirli Ülkeler",
+      "Kisi_Sayisi": 1490,
+      "Medyan_USD": 36526.5,
+      "Ortalama_USD": 46518.48657718121,
+      "Q25_USD": 18460.0,
+      "Q75_USD": 61427.5,
+      "Medyan_SGP": 79689.2105265605,
+      "Ortalama_SGP": 103650.41628440599
+    }
+  ],
+  "country_stats": [
+    {
+      "Country_Short": "Brazil",
+      "N": 559,
+      "Medyan_USD": 32767.0,
+      "Medyan_SGP": 71671.62605270432
+    },
+    {
+      "Country_Short": "Mexico",
+      "N": 164,
+      "Medyan_USD": 35923.5,
+      "Medyan_SGP": 66906.95101932426
+    },
+    {
+      "Country_Short": "Turkey",
+      "N": 149,
+      "Medyan_USD": 37872.0,
+      "Medyan_SGP": 92215.94485332354
+    },
+    {
+      "Country_Short": "Spain",
+      "N": 499,
+      "Medyan_USD": 64968.0,
+      "Medyan_SGP": 100692.76624348569
+    },
+    {
+      "Country_Short": "Poland",
+      "N": 519,
+      "Medyan_USD": 65496.0,
+      "Medyan_SGP": 125053.59677074084
+    },
+    {
+      "Country_Short": "Romania",
+      "N": 178,
+      "Medyan_USD": 68924.0,
+      "Medyan_SGP": 155643.79660405303
+    },
+    {
+      "Country_Short": "Netherlands",
+      "N": 562,
+      "Medyan_USD": 81210.0,
+      "Medyan_SGP": 96239.03658650507
+    },
+    {
+      "Country_Short": "Germany",
+      "N": 1884,
+      "Medyan_USD": 87011.0,
+      "Medyan_SGP": 108456.16590878626
+    },
+    {
+      "Country_Short": "United Kingdom",
+      "N": 1367,
+      "Medyan_USD": 95299.0,
+      "Medyan_SGP": 106887.58140632951
+    },
+    {
+      "Country_Short": "USA",
+      "N": 4626,
+      "Medyan_USD": 150000.0,
+      "Medyan_SGP": 150000.0
+    }
+  ],
+  "exp_stats_tr": [
+    {
+      "Region_Group": "Türkiye",
+      "Exp_Band": "0-2 Yıl (Junior)",
+      "N": 13,
+      "Medyan_USD": 15149.0,
+      "Medyan_SGP": 36886.864928786395
+    },
+    {
+      "Region_Group": "Türkiye",
+      "Exp_Band": "10+ Yıl (Lead/Staff)",
+      "N": 58,
+      "Medyan_USD": 50496.0,
+      "Medyan_SGP": 122954.59313776472
+    },
+    {
+      "Region_Group": "Türkiye",
+      "Exp_Band": "3-5 Yıl (Mid)",
+      "N": 34,
+      "Medyan_USD": 27608.5,
+      "Medyan_SGP": 67224.96602986331
+    },
+    {
+      "Region_Group": "Türkiye",
+      "Exp_Band": "6-10 Yıl (Senior)",
+      "N": 44,
+      "Medyan_USD": 43931.0,
+      "Medyan_SGP": 106969.22986246717
+    }
+  ],
+  "senior_summary": {
+    "TR_Senior_N": 113,
+    "TR_Senior_Median_USD": 45446.0,
+    "TR_Senior_Q25_USD": 25000.0,
+    "TR_Senior_Q75_USD": 72000.0,
+    "TR_Senior_P80_USD": 75744.0,
+    "TR_Senior_Remote_N": 53,
+    "TR_Senior_Remote_Median_USD": 50496.0,
+    "TR_Senior_OnsiteHybrid_N": 46,
+    "TR_Senior_OnsiteHybrid_Median_USD": 35852.0,
+    "EU_East_Senior_Median_USD": 65496.0,
+    "EU_West_Senior_Median_USD": 87011.0,
+    "TR_Senior_Median_SGP": 110658.15984907429,
+    "EU_West_Senior_Median_SGP": 106157.42874256092
+  },
+  "role_stats": [
+    {
+      "DevType": "Developer, front-end",
+      "N": 948,
+      "Medyan_USD": 69609.0,
+      "Medyan_SGP": 102306.95744948369
+    },
+    {
+      "DevType": "Developer, full-stack",
+      "N": 6674,
+      "Medyan_USD": 75410.0,
+      "Medyan_SGP": 100000.0
+    },
+    {
+      "DevType": "Developer, desktop or enterprise applications",
+      "N": 1024,
+      "Medyan_USD": 77000.0,
+      "Medyan_SGP": 101225.42245753449
+    },
+    {
+      "DevType": "Developer, mobile",
+      "N": 667,
+      "Medyan_USD": 77730.0,
+      "Medyan_SGP": 117896.4593589339
+    },
+    {
+      "DevType": "Developer, embedded applications or devices",
+      "N": 702,
+      "Medyan_USD": 81685.0,
+      "Medyan_SGP": 103337.79076953098
+    },
+    {
+      "DevType": "Developer, back-end",
+      "N": 3519,
+      "Medyan_USD": 81870.0,
+      "Medyan_SGP": 120000.0
+    },
+    {
+      "DevType": "Architect, software or solutions",
+      "N": 1508,
+      "Medyan_USD": 104413.0,
+      "Medyan_SGP": 140894.24587916862
+    },
+    {
+      "DevType": "Engineering manager",
+      "N": 666,
+      "Medyan_USD": 129933.0,
+      "Medyan_SGP": 162004.16043886886
+    }
+  ],
+  "tr_remote_stats": [
+    {
+      "Remote_Group": "Bilinmiyor",
+      "N": 15,
+      "Medyan_USD": 68169.0,
+      "Ortalama_USD": 64680.066666666666
+    },
+    {
+      "Remote_Group": "Hybrid",
+      "N": 38,
+      "Medyan_USD": 40396.5,
+      "Ortalama_USD": 42387.44736842105
+    },
+    {
+      "Remote_Group": "In-person",
+      "N": 27,
+      "Medyan_USD": 25248.0,
+      "Ortalama_USD": 37513.2962962963
+    },
+    {
+      "Remote_Group": "Remote",
+      "N": 69,
+      "Medyan_USD": 42416.0,
+      "Ortalama_USD": 47892.40579710145
+    }
+  ],
+  "global_remote_stats": [
+    {
+      "Remote_Group": "Bilinmiyor",
+      "N": 1761,
+      "Medyan_USD": 88492.0,
+      "Ortalama_USD": 101274.17035775128
+    },
+    {
+      "Remote_Group": "Hybrid",
+      "N": 9870,
+      "Medyan_USD": 81210.0,
+      "Ortalama_USD": 92455.02188449848
+    },
+    {
+      "Remote_Group": "In-person",
+      "N": 2718,
+      "Medyan_USD": 54457.0,
+      "Ortalama_USD": 72142.90139808683
+    },
+    {
+      "Remote_Group": "Remote",
+      "N": 6398,
+      "Medyan_USD": 95132.0,
+      "Ortalama_USD": 109816.69037199125
+    }
+  ],
+  "ai_global": [
+    {
+      "AISelect": "No, and I don't plan to",
+      "N": 2944,
+      "Medyan_USD": 84921.5,
+      "Medyan_Exp": 13.0
+    },
+    {
+      "AISelect": "No, but I plan to soon",
+      "N": 933,
+      "Medyan_USD": 84568.0,
+      "Medyan_Exp": 15.0
+    },
+    {
+      "AISelect": "Yes, I use AI tools monthly or infrequently",
+      "N": 2723,
+      "Medyan_USD": 83531.0,
+      "Medyan_Exp": 12.0
+    },
+    {
+      "AISelect": "Yes, I use AI tools weekly",
+      "N": 3720,
+      "Medyan_USD": 81210.0,
+      "Medyan_Exp": 12.0
+    },
+    {
+      "AISelect": "Yes, I use AI tools daily",
+      "N": 9897,
+      "Medyan_USD": 80113.0,
+      "Medyan_Exp": 11.0
+    }
+  ],
+  "ai_tr": [
+    {
+      "AI_User": 0,
+      "N": 23,
+      "Medyan_USD": 58070.0
+    },
+    {
+      "AI_User": 1,
+      "N": 126,
+      "Medyan_USD": 35700.5
+    }
+  ]
+}

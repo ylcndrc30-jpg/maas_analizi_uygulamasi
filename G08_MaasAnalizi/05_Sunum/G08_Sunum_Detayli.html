@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>G08 Sunum - Yazılım Sektörü Maaş Analizi (Detaylı Konuşma Metni & Sunum)</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; background: #f1f5f9; }
+  .slide { 
+    page-break-after: always; 
+    padding: 20px 26px 38px 26px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    min-height: 185mm; 
+    box-sizing: border-box; 
+    position: relative; 
+    background: #ffffff;
+    margin: 12px auto;
+    max-width: 1120px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  }
+  .slide:last-child { page-break-after: auto; }
+  .hdr { color: #b45309; font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ftr { position: absolute; bottom: 10px; left: 26px; right: 26px; font-size: 8.5pt; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 5px; }
+  h1 { font-size: 24pt; color: #0f172a; margin: 12px 0 6px; }
+  h2 { font-size: 15.5pt; color: #92400e; border-bottom: 2px solid #f59e0b; padding-bottom: 5px; margin: 6px 0 10px; }
+  ul { font-size: 10.5pt; line-height: 1.5; margin: 6px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  .box { background: #fef3c7; border-left: 5px solid #d97706; padding: 9px 13px; font-size: 10pt; margin-top: 8px; border-radius: 4px; line-height: 1.45; }
+  .ne-yaptik { background: #eff6ff; border-left: 5px solid #2563eb; padding: 8px 12px; font-size: 10pt; margin: 6px 0 8px; border-radius: 4px; color: #1e3a8a; line-height: 1.45; }
+  .konusma-notu { background: #f0fdf4; border-left: 5px solid #16a34a; padding: 9px 13px; font-size: 9.8pt; margin-top: 10px; border-radius: 4px; color: #14532d; line-height: 1.5; }
+  .grid2 { display: flex; gap: 18px; }
+  .col { flex: 1; }
+  .kpi-row { display: flex; gap: 10px; margin: 10px 0; }
+  .kpi { flex: 1; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; }
+  .kpi .lbl { font-size: 8pt; color: #64748b; text-transform: uppercase; }
+  .kpi .val { font-size: 13.5pt; font-weight: 700; color: #0f172a; margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.2pt; }
+  th { background: #1e293b; color: #fff; padding: 6px 7px; text-align: left; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 5px 7px; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+  @media print {
+    body { background: #ffffff; }
+    .slide { margin: 0; border: none; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- SLAYT 1 -->
+  <div class="slide">
+    <div class="hdr">Mersin Üniversitesi · Yönetim Bilişim Sistemleri · 2026–2027 Güz · P8 / G08</div>
+    <h1 style="margin-top:20px;">Yazılım Sektörü Maaş Analizi</h1>
+    <p style="font-size:14pt; color:#475569; margin-bottom:14px;">Regresyon, Sınıflandırma, SHAP ve SGP Tabanlı İK Ücret Bandı Karar Sistemi</p>
+    <div class="box"><strong>Senaryo:</strong> İzmir'de 200 kişilik bir yazılım şirketinin İK direktörü, yurt dışına uzaktan çalışmaya kaybettiği geliştiricileri tutabilmek için rekabetçi bir ücret bandı oluşturmak istiyor.</div>
+    <div class="kpi-row" style="margin-top:16px;">
+      <div class="kpi"><div class="lbl">Ham Anket Verisi</div><div class="val">49.191 Katılımcı</div></div>
+      <div class="kpi"><div class="lbl">Temiz Analiz Verisi</div><div class="val">20.747 Kayıt (TR: 149)</div></div>
+      <div class="kpi"><div class="lbl">En İyi Regresyon (R²)</div><div class="val">0.6816 (GBM)</div></div>
+      <div class="kpi"><div class="lbl">Önerilen Kıdemli Bandı</div><div class="val">$50.5k – $72.0k</div></div>
+    </div>
+    <div class="konusma-notu"><strong>Sunum Açılış Metni:</strong> Merhabalar, ben Yalçın Dirican, ekip arkadaşım Arda Satıcı ile birlikte hazırladığımız G08 numaralı <em>"Yazılım Sektörü Maaş Analizi ve İK Ücret Bandı Karar Sistemi"</em> projemizi sunacağız. Projemizde İzmir merkezli orta ölçekli bir yazılım şirketinin yaşadığı kıdemli yazılımcı kaybını temel alarak; 49 bini aşkın küresel anket verisini Dünya Bankası satın alma gücü paritesi verileriyle zenginleştirdik, makine öğrenmesi modelleriyle maaş tahminleme ve sınıflandırma sistemleri kurduk ve yönetime sayısal bir ücret bandı önerisi geliştirdik.</div>
+    <div class="ftr"><span>Arda Satıcı (24430040003) &amp; Yalçın Dirican (24430040029)</span><span>2 Aralık 2026 · Slayt 1 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 2 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 1 · İş Problemi ve Araştırma Soruları (Arda Satıcı)</div>
+    <h2>İK Senaryosu ve Yönetime Cevaplanacak Sorular</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Projeye başlarken İzmir'deki yazılım şirketinin yaşadığı kıdemli yazılımcı kaybını sayısal bir İK problemine dönüştürdük. Karar vericinin ihtiyaç duyduğu temel ücret bandı sorusunu ve analizi derinleştirecek iki özgün araştırma sorusunu netleştirdik.</div>
+    <ul>
+      <li><strong>Şirket Bağlamı:</strong> İzmir merkezli, 200 çalışanlı bir yazılım şirketi; özellikle <strong>5+ yıl deneyimli kıdemli geliştiricilerini</strong> Avrupa ve ABD merkezli uzaktan (remote) iş tekliflerine kaybetmektedir.</li>
+      <li><strong>Temel Problem:</strong> Yerel maaş piyasası ile küresel uzaktan çalışma piyasası arasında ciddi bir nominal USD farkı vardır; ancak yaşam maliyeti (Satın Alma Gücü Paritesi - SGP) bu farkı kısmen dengelemektedir.</li>
+    </ul>
+    <div class="grid2" style="margin-top:8px;">
+      <div class="col box">
+        <strong>Yönetime Cevaplanacak Ana Soru:</strong><br>
+        Şirketin kıdemli geliştiricilere sunduğu ücret, uzaktan çalışma alternatifiyle rekabet edebilmek için <strong>hangi sayısal bantta</strong> olmalı?
+      </div>
+      <div class="col box">
+        <strong>Özgün Araştırma Sorularımız:</strong><br>
+        1. Türkiye'de <strong>uzaktan çalışma primi</strong> ne kadar?<br>
+        2. <strong>Yapay zeka araçlarını</strong> kullananlar daha yüksek maaş alıyor mu?
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> Pandemi sonrası küreselleşen uzaktan çalışma kültürü, yerel yazılım şirketleri için ciddi bir yetenek tutma krizi yaratmıştır. İzmir'deki 200 kişilik şirketimiz de 5 yıl ve üzeri deneyimli kıdemli yazılımcılarını yurt dışına kaptırmaktadır. Ancak burada kritik bir ekonomik ayrım vardır: Şirketin Avrupa'daki nominal dolar maaşlarını birebir ödemesi mümkün değildir; fakat Türkiye'deki yaşam maliyeti (SGP) avantajını doğru bir döviz bazlı ücret bandıyla birleştirirse bu kaybı durdurabilir. Bu kapsamda hem yönetime net bir ücret bandı sunmayı hem de Türkiye'deki uzaktan çalışma primi ile yapay zeka kullanımının maaş üzerindeki gerçek etkisini ölçmeyi hedefledik.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 2 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 3 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 1 · Veri Edinme ve Zenginleştirme (Arda Satıcı)</div>
+    <h2>Veri Kaynakları: Stack Overflow 2025 + Dünya Bankası</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Küresel yazılımcı maaşlarını çekmek için Stack Overflow 2025 anketini Python <code>requests</code> ile indirdik. Ülkeler arası yaşam maliyeti farkını hesaba katabilmek için Dünya Bankası'ndan <code>wbgapi</code> ile satın alma gücü paritesi (SGP) ve kişi başı GSYİH verilerini çekip ülke adına göre iki tabloyu birleştirdik.</div>
+    <div class="grid2">
+      <div class="col">
+        <ul>
+          <li><strong>Ana Veri:</strong> Stack Overflow Developer Survey 2025 resmi arşivi (<code>2025/results.csv</code>), Python <code>requests</code> ile indirilip <code>zipfile</code> ile doğrulandı (<strong>49.191 satır, 172 sütun</strong>).</li>
+          <li><strong>Zenginleştirme:</strong> Dünya Bankası WDI API'sinden <code>wbgapi</code> ile <strong>266 ekonomi</strong> çekildi:
+            <ul>
+              <li><code>PA.NUS.PPP</code> (SGP dönüşüm faktörü)</li>
+              <li><code>NY.GDP.PCAP.CD</code> (Kişi başı GSYİH, Nominal USD)</li>
+              <li><code>NY.GDP.PCAP.PP.CD</code> (Kişi başı GSYİH, SGP Int$)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="box">
+          <strong>Neden Doğrudan SGP Çarpanı Kullandık?</strong><br>
+          Anketteki <code>ConvertedCompYearly</code> zaten nominal USD'dir. Yerel fiyat düzeyini düzeltmek için:<br>
+          <code>SGP_Carpani = GDP_PPP / GDP_USD</code><br>
+          (Türkiye için <code>45.288 / 18.599 ≈ 2,435</code>)<br>
+          <code>Maas_SGP = Maas_USD × SGP_Carpani</code>
+        </div>
+        <ul style="margin-top:6px;">
+          <li>Ülke isim farkları (<code>Turkey → Turkiye</code>, <code>United States of America → United States</code>) eşleştirme sözlüğüyle bağlandı.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> Veri mimarimizi iki ana kaynak üzerine kurduk. İlk olarak 49.191 katılımcı ve 172 değişkenden oluşan Stack Overflow 2025 anketini çektik. Ancak farklı ülkelerdeki maaşları sadece nominal dolar üzerinden kıyaslamak yanıltıcıdır; çünkü ABD'deki 100.000 dolar ile Türkiye'deki 100.000 doların sağladığı refah aynı değildir. Bu nedenle Dünya Bankası API'sini kullanarak 266 ülkenin makroekonomik göstergelerini entegre ettik. Kişi başı SGP GSYİH değerini nominal GSYİH'ye bölerek her ülke için özel bir <strong>SGP Çarpanı</strong> türettik (Türkiye için ~2,435). Böylece maaşların gerçek yerel alım gücünü (Int$) bilimsel olarak ölçebilir hale geldik.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 3 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 4 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 2 · Veri Temizleme ve Özellik Mühendisliği (Arda Satıcı)</div>
+    <h2>Adım Adım Veri Temizleme ve Çoklu Seçim Dönüşümü</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Ham anketteki 49.191 kayıttan maaşı boş olanları, öğrenci/emeklileri ve hatalı uç değerleri bölge içi IQR yöntemiyle eleyerek 20.747 temiz kayda ulaştık. Ardından noktalı virgülle ayrılmış dil, veritabanı, bulut ve framework sütunlarını makine öğrenmesinin okuyabileceği 54 adet 0/1 ikili değişkene çevirdik.</div>
+    <table class="dataframe">
+      <thead>
+        <tr>
+          <th>Adım</th>
+          <th>Kalan Satır</th>
+          <th>Türkiye Satır</th>
+          <th>Açıklama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Ham Veri (2025)</td><td>49.191</td><td>295</td><td>Stack Overflow 2025 ham anket</td></tr>
+        <tr><td>2. Maaş Bilgisi Dolu</td><td>23.947</td><td>188</td><td>ConvertedCompYearly &gt; 0</td></tr>
+        <tr><td>3. Aktif Çalışan Filtresi</td><td>22.550</td><td>176</td><td>Employed veya Freelance/Self-employed</td></tr>
+        <tr><td>4. Makul Maaş Sınırı ($3k-$550k)</td><td>21.421</td><td>151</td><td>Aşırı düşük/yüksek hatalı girişlerin elenmesi</td></tr>
+        <tr><td>5. Bölge İçi Log-Maaş IQR Temizliği</td><td>20.747</td><td>149</td><td>Her bölge için ayrı log10(USD) IQR uç değer temizliği</td></tr>
+        <tr><td>6. Zenginleştirilmiş Final Veri</td><td>20.747</td><td>149</td><td>Toplam 85 sütun (54 beceri 0/1 göstergesi dahil)</td></tr>
+      </tbody>
+    </table>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> Makine öğrenmesi modellerinin sağlığı için çok titiz bir veri temizleme süreci yürüttük. Ham verideki 49.191 kayıttan önce maaş beyanı olmayanları ve öğrenci/emekli grubunu çıkardık. Ardından küresel tek bir alt-üst sınır koymak yerine, her coğrafi bölgenin kendi gelir dinamiklerini korumak adına <strong>Bölge İçi Log-Maaş IQR (Çeyrekler Açıklığı)</strong> yöntemini uyguladık; böylece gelişmekte olan ülkelerdeki gerçekçi düşük maaşları silmeden yalnızca hatalı uç değerleri temizledik. Son olarak, noktalı virgülle birleşik duran programlama dili, veritabanı, bulut platformu ve web framework sütunlarını ayrıştırarak modele <strong>54 adet ikili (0/1) teknik beceri özelliği</strong> kazandırdık.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 4 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 5 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 3 · Keşifsel Veri Analizi (Arda Satıcı)</div>
+    <h2>Türkiye vs. Avrupa ve Benzer Gelirli Ülkeler</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Türkiye'deki yazılımcı maaşlarını hem nominal dolar hem de Dünya Bankası SGP (alım gücü) cinsinden Avrupa ortalaması ve benzer gelirli ülkelerle (Brezilya, Meksika) karşılaştırdık.</div>
+    <div class="grid2">
+      <div class="col">
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Ülke</th><th>N</th><th>Medyan USD</th><th>Medyan SGP (Int$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>USA</td><td>4.626</td><td>$150.000</td><td>150.000 Int$</td></tr>
+            <tr><td>United Kingdom</td><td>1.367</td><td>$95.299</td><td>106.888 Int$</td></tr>
+            <tr><td>Germany</td><td>1.884</td><td>$87.011</td><td>108.456 Int$</td></tr>
+            <tr><td>Netherlands</td><td>562</td><td>$81.210</td><td>96.239 Int$</td></tr>
+            <tr><td>Romania</td><td>178</td><td>$68.924</td><td>155.644 Int$</td></tr>
+            <tr><td>Poland</td><td>519</td><td>$65.496</td><td>125.054 Int$</td></tr>
+            <tr><td>Turkey</td><td>149</td><td>$37.872</td><td>92.216 Int$</td></tr>
+            <tr><td>Mexico</td><td>164</td><td>$35.924</td><td>66.907 Int$</td></tr>
+            <tr><td>Brazil</td><td>559</td><td>$32.767</td><td>71.672 Int$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col">
+        <ul>
+          <li><strong>Nominal USD Kıyaslaması:</strong> Türkiye medyanı (<strong>$37.872</strong>), benzer gelirli ülkeler olan Meksika ($35.924) ve Brezilya ($32.767) ile aynı kümede; Doğu Avrupa'dan (Polonya $65.496, Romanya $68.924) geridedir.</li>
+          <li><strong>SGP (Alım Gücü) Sürprizi:</strong> Fiyat düzeyi düzeltmesi yapıldığında Türkiye'nin medyanı <strong>92.216 Int$</strong>'a çıkarak Hollanda (96.239 Int$) ve Batı/Kuzey Avrupa ortalamasına (99.780 Int$) yaklaşmaktadır.</li>
+          <li><strong>İK Çıkarımı:</strong> Yerel alım gücü yüksek olsa da, küresel uzaktan işler nominal döviz geliri sunduğu için yetenek kaybı yaşanmaktadır.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> Tabloda çarpıcı bir ekonomik gerçek görüyoruz: Nominal dolar bazında Türkiye medyan maaşı ($37.872), Meksika ve Brezilya gibi gelişmekte olan ülkelerle benzer seviyede olup Batı Avrupa'nın yaklaşık yarısı kadardır. Ancak Dünya Bankası SGP çarpanıyla yerel alım gücünü hesapladığımızda tablo tamamen değişmektedir; Türkiye'deki bir yazılımcının medyan alım gücü <strong>92.216 uluslararası dolara</strong> yükselerek Hollanda'daki (96.239 Int$) bir meslektaşıyla neredeyse eşit refah düzeyine ulaşmaktadır. Bu bulgu İK stratejimiz açısından hayati önem taşır çünkü geliştiriciler Türkiye'de yaşayarak döviz bazlı bir ücret aldıklarında Avrupa'dan daha yüksek bir yaşam standardı yakalayabilmektedir.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 5 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 6 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 3 · Keşifsel Veri Analizi (Arda Satıcı)</div>
+    <h2>Deneyim ve Geliştirici Rolüne Göre Maaş Kırılımları</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Türkiye'de deneyimin (Junior → Mid → Senior → Lead) maaşı nasıl katladığını ve küresel ölçekte hangi geliştirici rollerinin en yüksek ücreti aldığını Plotly grafikleriyle analiz ettik.</div>
+    <div class="grid2">
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">Türkiye Deneyim Basamakları</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Deneyim Bandı</th><th>N</th><th>Medyan USD</th><th>Medyan SGP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0-2 Yıl (Junior)</td><td>13</td><td>$15.149</td><td>36.887 Int$</td></tr>
+            <tr><td>3-5 Yıl (Mid)</td><td>34</td><td>$27.609</td><td>67.225 Int$</td></tr>
+            <tr><td>6-10 Yıl (Senior)</td><td>44</td><td>$43.931</td><td>106.969 Int$</td></tr>
+            <tr><td>10+ Yıl (Lead/Staff)</td><td>58</td><td>$50.496</td><td>122.955 Int$</td></tr>
+          </tbody>
+        </table>
+        <div class="box" style="margin-top:6px;">Türkiye'de Junior'dan (0-2 yıl) Senior/Lead'e (10+ yıl) geçişte medyan maaş <strong>3,3 kat</strong> artmaktadır ($15.149 → $50.496).</div>
+      </div>
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">Küresel En Yaygın 8 Rol (Medyan USD &amp; SGP)</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Geliştirici Rolü</th><th>N</th><th>Medyan USD</th><th>Medyan SGP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Engineering manager</td><td>666</td><td>$129.933</td><td>162.004 Int$</td></tr>
+            <tr><td>Architect, software/solutions</td><td>1.508</td><td>$104.413</td><td>140.894 Int$</td></tr>
+            <tr><td>Developer, back-end</td><td>3.519</td><td>$81.870</td><td>120.000 Int$</td></tr>
+            <tr><td>Developer, embedded</td><td>702</td><td>$81.685</td><td>103.338 Int$</td></tr>
+            <tr><td>Developer, mobile</td><td>667</td><td>$77.730</td><td>117.896 Int$</td></tr>
+            <tr><td>Developer, desktop/enterprise</td><td>1.024</td><td>$77.000</td><td>101.225 Int$</td></tr>
+            <tr><td>Developer, full-stack</td><td>6.674</td><td>$75.410</td><td>100.000 Int$</td></tr>
+            <tr><td>Developer, front-end</td><td>948</td><td>$69.609</td><td>102.307 Int$</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> Deneyim kırılımına baktığımızda Türkiye'de kariyer basamakları arasında çok dik bir gelir eğrisi olduğunu görüyoruz: 0-2 yıl deneyimli bir Junior geliştirici medyan $15.149 kazanırken, 6-10 yıl bandındaki Senior geliştiriciler $43.931'e, 10 yıl üzeri Lead/Staff pozisyonundakiler ise $50.496 seviyesine çıkmaktadır (3,3 katlık artış). Küresel rollerde ise teknik liderlik ve sistem mimarisi gerektiren <em>Engineering Manager</em> ($129.933) ile <em>Solutions Architect</em> ($104.413) zirvede yer alırken, temel geliştirici rollerinde Back-end ($81.870) ve Embedded geliştiriciler Front-end ve Full-stack rollerinin önünde konumlanmaktadır.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 6 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 7 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 3 · Özgün Araştırma Sorusu 1 (Arda Satıcı)</div>
+    <h2>Türkiye'de Uzaktan Çalışma Primi Ne Kadar?</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Türkiye'deki geliştiricileri çalışma düzenine göre (Yerinde, Hibrit, Uzaktan) gruplayarak uzaktan çalışmanın yarattığı net maaş farkını hem genel örneklemde hem de kıdemli (5+ yıl) geliştiricilerde ölçtük.</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">TR Yerinde (In-person, N=27)</div><div class="val">$25.248</div></div>
+      <div class="kpi"><div class="lbl">TR Hibrit (Hybrid, N=38)</div><div class="val">$40.397</div></div>
+      <div class="kpi"><div class="lbl">TR Uzaktan (Remote, N=69)</div><div class="val">$42.416</div></div>
+      <div class="kpi"><div class="lbl">Genel Uzaktan Primi</div><div class="val">+%68,0</div></div>
+    </div>
+    <ul>
+      <li><strong>Tüm Türkiye Örneklemi:</strong> Uzaktan çalışanların medyan maaşı ($42.416), yerinde ofis çalışanlarının ($25.248) <strong>%68,0</strong> üzerindedir. Hibrit çalışma da ofise kıyasla ciddi bir avantaj (%60,0) sağlamaktadır.</li>
+      <li><strong>Kıdemli (5+ Yıl) Geliştiricilerde Durum:</strong>
+        <ul>
+          <li>Yerinde / Hibrit Kıdemli Medyanı (N=46): <strong>$35.852</strong></li>
+          <li>Uzaktan (Remote) Kıdemli Medyanı (N=53): <strong>$50.496</strong> → <strong>+%40,8 Uzaktan Çalışma Primi!</strong></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> İlk özgün araştırma sorumuz olan <em>"Türkiye'de uzaktan çalışma primi ne kadar?"</em> sorusuna net bir sayısal yanıt bulduk. Türkiye genelinde tamamen uzaktan çalışan yazılımcıların medyan kazancı $42.416 iken, tam zamanlı ofise gidenlerin medyanı $25.248'de kalmaktadır; yani uzaktan çalışma <strong>+%68'lik devasa bir prim</strong> yaratmaktadır. Asıl odak noktamız olan 5 yıl ve üzeri kıdemli geliştiricilerde ise yerinde/hibrit çalışanların medyanı $35.852 iken, uzaktan çalışan kıdemlilerin medyanı <strong>$50.496'ya (%40,8 prim)</strong> çıkmaktadır. Bu durum, İzmir'deki şirketin neden yalnızca yerel ofis standartlarında ücretlerle kıdemli yazılımcıları tutamadığını istatistiksel olarak kanıtlamaktadır.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 7 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 8 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 3 · Özgün Araştırma Sorusu 2 (Arda Satıcı)</div>
+    <h2>Yapay Zeka Araçlarını Kullananlar Daha Yüksek Maaş Alıyor mu?</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Yapay zeka araçlarını kullanım sıklığına göre medyan maaşları ve medyan deneyim yıllarını karşılaştırdık; ham verideki yanıltıcı görünümün arkasındaki deneyim etkisini ortaya çıkardık.</div>
+    <table>
+      <tr><th>YZ Kullanım Sıklığı (Küresel)</th><th>Kişi Sayısı (N)</th><th>Medyan Maaş (USD)</th><th>Medyan Deneyim (Yıl)</th></tr>
+      <tr><td>No, and I don't plan to</td><td>2.944</td><td>$84.922</td><td>13,0 yıl</td></tr>
+      <tr><td>No, but I plan to soon</td><td>933</td><td>$84.568</td><td>15,0 yıl</td></tr>
+      <tr><td>Yes, monthly or infrequently</td><td>2.723</td><td>$83.531</td><td>12,0 yıl</td></tr>
+      <tr><td>Yes, weekly</td><td>3.720</td><td>$81.210</td><td>12,0 yıl</td></tr>
+      <tr><td>Yes, daily</td><td>9.897</td><td>$80.113</td><td>11,0 yıl</td></tr>
+    </table>
+    <div class="box">
+      <strong>Kritik Bulgu — Deneyim Karıştırıcı Etkisi (Simpson Paradoksu):</strong> Ham medyanlara bakıldığında günlük YZ kullananlar ($80.113) hiç kullanmayanlardan ($84.922) düşük görünmektedir. Bunun sebebi <strong>daha genç/az deneyimli geliştiricilerin (medyan 11 yıl) YZ'yi daha hızlı benimsemesidir</strong>. Regresyon modelinde ülke ve deneyim sabitlendiğinde YZ kullanımının tek başına büyük bir maaş sıçraması yaratmadığı; asıl farkı bulut, mimari ve deneyim birleşiminin yarattığı görülmüştür.
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım:</strong> İkinci araştırma sorumuzda veri bilimi açısından çok öğretici bir <strong>Simpson Paradoksu</strong> örneği yakaladık. Ham tabloya yüzeysel bakıldığında yapay zekayı her gün kullananların medyan maaşı ($80.113), hiç kullanmayanlardan ($84.922) daha düşük görünmektedir. Ancak sağ sütundaki deneyim yıllarını incelediğimizde bu yanılsamanın nedenini çözüyoruz: Yapay zeka araçlarını günlük kullanan kitle daha genç ve daha az deneyimli (medyan 11 yıl) geliştiricilerden oluşurken, kullanmayan kesim daha kıdemli (13–15 yıl) mühendislerdir. Çok değişkenli regresyon modelimizde ülke ve deneyim değişkenlerini kontrol altına aldığımızda, yapay zeka kullanımının tek başına yüksek bir maaş primi getirmediğini; asıl katma değerin bulut altyapısı, yazılım mimarisi ve kıdem birleşiminden doğduğunu ortaya koyduk.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 8 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 9 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 4 · Modelleme - Regresyon (Yalçın Dirican)</div>
+    <h2>Log(Maaş) Regresyon Modelleri ve Performans</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Ülke, deneyim, rol, çalışma şekli ve 54 beceri değişkenini kullanarak yıllık maaşın logaritmasını tahmin eden 4 farklı regresyon modeli eğittik ve test setinde RMSE, MAE ve R² metrikleriyle kıyasladık.</div>
+    <ul>
+      <li><strong>Hedef Değişken &amp; Doğrulama:</strong> Sağa çarpık maaş dağılımını normalize etmek için <code>Log_Maas_USD = log1p(ConvertedCompYearly)</code> dönüşümü uygulandı. Bölge grubuna göre tabakalı <strong>%80 Eğitim / %20 Test</strong> ayrımı ve sızıntısız <code>Pipeline</code> (Ölçekleme + One-Hot Encoding) kuruldu.</li>
+    </ul>
+    <table class="dataframe data-table">
+      <thead>
+        <tr><th>Model</th><th>RMSE (Log)</th><th>MAE (Log)</th><th>R² Skoru</th><th>MAE (USD)</th><th>RMSE (USD)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline (Medyan)</td><td>0.8682</td><td>0.6314</td><td>-0.0287</td><td>$48.679</td><td>$68.580</td></tr>
+        <tr><td>Ridge Regresyon</td><td>0.5068</td><td>0.3628</td><td>0.6495</td><td>$28.953</td><td>$45.951</td></tr>
+        <tr><td>Random Forest</td><td>0.4912</td><td>0.3439</td><td>0.6707</td><td>$27.887</td><td>$44.960</td></tr>
+        <tr><td><strong>Gradient Boosting</strong></td><td><strong>0.4830</strong></td><td><strong>0.3313</strong></td><td><strong>0.6816</strong></td><td><strong>$26.746</strong></td><td><strong>$43.567</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="konusma-notu"><strong>Detaylı Anlatım (Yalçın Dirican):</strong> Modelleme aşamasında ilk olarak bir geliştiricinin yıllık maaşını sürekli değişken olarak tahmin eden regresyon modellerini geliştirdik. Maaş verileri doğası gereği sağa çarpık olduğu için hedef değişkene logaritmik dönüşüm (<code>log1p</code>) uygulayarak hataları oransal hale getirdik. Veri sızıntısını önlemek için coğrafi bölgelere göre tabakalı %80 eğitim / %20 test ayrımı yaptık. Dört modeli karşılaştırdığımızda; sadece medyanı tahmin eden Baseline modelin ortalama mutlak hatası (MAE) $48.679 iken, doğrusal Ridge Regresyon R² değerini 0.6495'e çıkardı. Ağaç tabanlı topluluk yöntemlerine geçtiğimizde değişkenler arası doğrusal olmayan etkileşimler yakalandı ve <strong>Gradient Boosting</strong> modeli <strong>0.6816 R²</strong> skoruyla varyansın yaklaşık %68'ini açıklayarak en başarılı model oldu; ortalama hatayı $26.746 seviyesine çekerek başlangıç hatasını <strong>%45 oranında</strong> azalttık.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 9 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 10 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 4 · Modelleme - Sınıflandırma (Yalçın Dirican)</div>
+    <h2>Maaş Bandı Sınıflandırması (Düşük / Orta / Yüksek)</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Maaşları küresel yüzdelik dilimlere göre Düşük, Orta ve Yüksek olmak üzere 3 sınıfa ayırdık ve bir geliştiricinin hangi ücret bandında yer alacağını tahmin eden sınıflandırma modellerini eğittik.</div>
+    <ul>
+      <li><strong>Sınıf Eşikleri (Üçtebirlik Dilimler):</strong> <code>Düşük ≤ $60.000</code> · <code>Orta: $60.001 – $108.913</code> · <code>Yüksek &gt; $108.913</code>.</li>
+    </ul>
+    <table class="dataframe data-table">
+      <thead>
+        <tr><th>Model</th><th>Accuracy (Doğruluk)</th><th>F1_Weighted</th><th>F1_Macro</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline (En Sık)</td><td>0.3195 (%31,95)</td><td>0.1547</td><td>0.1614</td></tr>
+        <tr><td><strong>Logistic Regression</strong></td><td><strong>0.7034 (%70,34)</strong></td><td><strong>0.7036</strong></td><td><strong>0.7036</strong></td></tr>
+        <tr><td>Random Forest Clf</td><td>0.6882 (%68,82)</td><td>0.6894</td><td>0.6894</td></tr>
+        <tr><td>Gradient Boosting Clf</td><td>0.6978 (%69,78)</td><td>0.7000</td><td>0.7001</td></tr>
+      </tbody>
+    </table>
+    <div class="konusma-notu"><strong>Detaylı Anlatım (Yalçın Dirican):</strong> İkinci adımda problemi İK departmanlarının ücret skalası belirlerken çok daha pratik kullanabileceği 3 sınıflı bir <strong>sınıflandırma</strong> problemine dönüştürdük. Küresel maaş dağılımını üçtebirlik dilimlere bölerek Düşük ($60k altı), Orta ($60k–$108.9k) ve Yüksek ($108.9k üzeri) sınıflarını oluşturduk. Burada teknik açıdan çok önemli bir bulgu elde ettik: Regresyonda en iyi sonucu ağaç tabanlı Gradient Boosting verirken, sınıflandırmada <strong>Logistic Regression %70,34 doğruluk ve 0.7036 F1 skoru</strong> ile tüm ağaç tabanlı modelleri geride bıraktı. Bunun temel nedeni, 54 farklı teknik beceri ve ülke değişkeninden oluşan yüksek boyutlu ve seyrek (sparse) One-Hot matrislerinde L2 düzenlileştirmeli doğrusal karar sınırlarının aşırı öğrenmeye (overfitting) düşmeden sınıfları çok daha kararlı ayırabilmesidir.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 10 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 11 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 4 · Özellik Önemi ve SHAP (Yalçın Dirican)</div>
+    <h2>Maaşı En Çok Artıran Beceriler ve SHAP Açıklamaları</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Diğer tüm değişkenler sabitken hangi programlama dili veya bulut becerisinin maaşı yüzde kaç artırdığını Ridge katsayılarıyla hesapladık ve Gradient Boosting modelinin kararlarını <code>SHAP TreeExplainer</code> ile açıkladık.</div>
+    <div class="grid2">
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">Ridge Ceteris-Paribus % Maaş Etkisi</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Teknik Beceri</th><th>Ridge Log Katsayısı</th><th>% Maaş Etkisi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>db_Elasticsearch</td><td>0.0873</td><td>+%9,12</td></tr>
+            <tr><td>plat_Kubernetes</td><td>0.0796</td><td>+%8,28</td></tr>
+            <tr><td>plat_Homebrew</td><td>0.0779</td><td>+%8,10</td></tr>
+            <tr><td>db_Dynamodb</td><td>0.0725</td><td>+%7,52</td></tr>
+            <tr><td>plat_Amazon_Web_Services_AWS</td><td>0.0712</td><td>+%7,38</td></tr>
+            <tr><td>lang_TypeScript</td><td>0.0697</td><td>+%7,21</td></tr>
+            <tr><td>db_Redis</td><td>0.0684</td><td>+%7,08</td></tr>
+            <tr><td>lang_Rust</td><td>0.0535</td><td>+%5,49</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col">
+        <p style="font-weight:700; margin:0 0 4px;">SHAP (TreeExplainer - Ortalama |SHAP|)</p>
+        <table class="dataframe data-table">
+          <thead>
+            <tr><th>Özellik (Feature)</th><th>Ortalama |SHAP|</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>num__WB_GDP_PCAP_USD (Ülke GSYİH)</td><td>0.377479</td></tr>
+            <tr><td>num__Exp_Years (Deneyim Yılı)</td><td>0.202962</td></tr>
+            <tr><td>num__SGP_Carpani</td><td>0.047570</td></tr>
+            <tr><td>skills__lang_PHP</td><td>0.031989</td></tr>
+            <tr><td>cat__Remote_Group_In-person (Yerinde)</td><td>0.031853</td></tr>
+            <tr><td>cat__OrgSize_Less than 20 employees</td><td>0.029904</td></tr>
+            <tr><td>skills__plat_Amazon_Web_Services_AWS</td><td>0.029204</td></tr>
+            <tr><td>skills__plat_Kubernetes</td><td>0.027786</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım (Yalçın Dirican):</strong> İK karar vericilerinin "kara kutu" modellere güvenebilmesi için model kararlarını şeffaflaştırdık. Sol tabloda, ülke ve deneyim gibi diğer tüm değişkenler sabit tutulduğunda (Ceteris-Paribus) bir becerinin maaşı yüzde kaç artırdığını Ridge katsayılarından türettik: <strong>Elasticsearch (%9,12), Kubernetes (%8,28), DynamoDB (%7,52) ve AWS (%7,38)</strong> gibi ölçeklenebilir bulut ve altyapı becerileri doğrudan maaş primi yaratmaktadır. Sağ tabloda ise Gradient Boosting modelimizin <strong>SHAP TreeExplainer</strong> sonuçları yer alıyor; maaşı belirleyen en baskın iki makro faktörün ülkenin kişi başı GSYİH'si (0.377) ve geliştiricinin deneyim yılı (0.203) olduğunu, bunları yerinde çalışmanın negatif baskısı ile AWS ve Kubernetes becerilerinin takip ettiğini görüyoruz.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 11 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 12 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 5 · Streamlit Karar Destek Arayüzü (Yalçın Dirican)</div>
+    <h2>4 Sekmeli İnteraktif Arayüz ve Canlı Demo</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Eğittiğimiz en iyi modelleri (<code>model.joblib</code>) ve temizlenmiş veriyi Streamlit tabanlı web uygulamasına bağlayarak İK yöneticilerinin ve geliştiricilerin anlık senaryo testi yapabileceği 4 sekmeli bir karar destek sistemi kurduk.</div>
+    <ul>
+      <li><strong>Sekme 1 — 📊 Maaş Panosu:</strong> Ülke, rol ve çalışma düzenine göre Nominal USD / SGP dağılımları ve KPI kartları.</li>
+      <li><strong>Sekme 2 — 🌍 Ülke Kıyaslama &amp; Tahmin:</strong> Kullanıcının girdiği profile göre tahmini maaş aralığı, maaş bandı olasılıkları ve 7 ülke kıyaslama grafiği.</li>
+      <li><strong>Sekme 3 — 🚀 İmza Özellik (Beceri Simülasyonu):</strong> <em>"Şu beceriyi eklersem maaşım ne kadar değişir?"</em> — mevcut profile Kubernetes, AWS, Go vb. eklendiğinde model tahmini ve Ridge marjinal artışı + SHAP grafiği.</li>
+      <li><strong>Sekme 4 — 🏢 İK Önerisi, Modeller &amp; Etik:</strong> Yönetici özeti, model metrik tabloları ve etik değerlendirme.</li>
+    </ul>
+    <div class="konusma-notu"><strong>Detaylı Anlatım (Yalçın Dirican):</strong> Analizlerimizi statik bir rapor olarak bırakmak yerine, eğittiğimiz modelleri <code>joblib</code> ile paketleyerek İK direktörünün canlı kullanabileceği 4 sekmeli bir Streamlit web uygulamasına dönüştürdük. Birinci sekmede piyasa panosunu, ikinci sekmede ise girilen bir yazılımcı profilinin 7 farklı ülkedeki karşılığını ve sınıf olasılıklarını gösteriyoruz. Projemizin imza özelliği olan üçüncü sekmede ise İK yöneticisi veya geliştirici <em>"Mevcut profile Kubernetes ve AWS eklersek maaş beklentisi ne kadar sıçrar?"</em> sorusunu canlı simüle edebiliyor ve arka plandaki SHAP katkı grafiğini anında görebiliyor. Sunum sonunda Türkiye'de 7 yıl deneyimli uzaktan çalışan bir Backend geliştirici üzerinden bu senaryoyu canlı göstereceğiz.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 12 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 13 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 6 · Yönetime Sayısal Öneri (Yalçın Dirican)</div>
+    <h2>İzmir Şirketi İK Direktörüne Ücret Bandı Önerisi</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Keşifsel analiz, SGP alım gücü ve uzaktan çalışma primi bulgularını birleştirerek İzmir'deki şirketin kıdemli geliştiricileri elinde tutabilmesi için somut, sayısal bir ücret bandı ve çalışma politikası önerisi oluşturduk.</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">TR Kıdemli Yerinde/Hibrit</div><div class="val">$35.852</div></div>
+      <div class="kpi"><div class="lbl">TR Kıdemli Uzaktan (Remote)</div><div class="val">$50.496</div></div>
+      <div class="kpi"><div class="lbl">TR Kıdemli Q75 Eşiği</div><div class="val">$72.000</div></div>
+      <div class="kpi"><div class="lbl">Batı Avrupa Kıdemli</div><div class="val">$87.011</div></div>
+    </div>
+    <div class="box">
+      <strong>Önerilen Kıdemli Ücret Bandı:</strong> Yıllık <strong>$50.500 – $72.000 USD</strong> (aylık ~$4.200 – $6.000 brüt eşdeğeri) + <strong>Hibrit/Uzaktan çalışma esnekliği</strong>.
+    </div>
+    <div class="konusma-notu"><strong>Detaylı Anlatım (Yalçın Dirican):</strong> Tüm veri bilimi bulgularımızı birleştirdiğimizde İzmir'deki yazılım şirketinin yönetimine somut önerimiz şudur: Kıdemli geliştiriciler için yıllık <strong>$50.500 ile $72.000 USD</strong> aralığında (aylık yaklaşık $4.200 – $6.000 brüt eşdeğeri) bir ücret bandı oluşturulmalı ve bu paket mutlaka <strong>uzaktan veya hibrit çalışma esnekliğiyle</strong> sunulmalıdır. Neden tam olarak bu aralık? Çünkü $50.500 alt sınırı, Türkiye'den yurt dışına uzaktan çalışan kıdemlilerin medyan gelirini ($50.496) doğrudan yakalayarak temel geçiş motivasyonunu kırar. $72.000 üst sınırı ise Türkiye kıdemli piyasasının en üst %25'lik (Q75) rekabetçi dilimidir. Üstelik SGP açısından baktığımızda Türkiye'de bu bandı alan bir yazılımcı <strong>120.000 – 175.000 Int$</strong> alım gücüne ulaşarak Batı Avrupa'daki meslektaşlarının (106.157 Int$) bile üzerinde bir refah standardı yakalamaktadır.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi</span><span>Slayt 13 / 14</span></div>
+  </div>
+
+  <!-- SLAYT 14 -->
+  <div class="slide">
+    <div class="hdr">Bölüm 6 · Etik, Sınırlılıklar ve Soru-Cevap (Arda &amp; Yalçın)</div>
+    <h2>Etik Değerlendirme, Yanlılıklar ve Kapanış</h2>
+    <div class="ne-yaptik"><strong>Bu Bölümde Ne Yaptık?</strong> Model çıktılarının gerçek dünyada sorumlu kullanılabilmesi için anket verisinin temsil sorunlarını, döviz kuru etkisini ve hassas demografik değişkenlerin etik sınırlarını tartıştık.</div>
+    <ul>
+      <li><strong>Gönüllülük ve Temsil Sorunu:</strong> Stack Overflow anketi gönüllülük esasına dayanır; İngilizce bilen ve küresel ağlara entegre geliştiriciler fazla temsil edildiği için Türkiye'deki yerel piyasa ortalaması olduğundan yüksek görünebilir.</li>
+      <li><strong>Öz-Beyan ve Kur/Enflasyon Etkisi:</strong> Maaşlar beyana dayalıdır; yüksek enflasyon dönemlerinde anlık kur değişimleri nominal USD rakamlarını oynatabilir (SGP düzeltmesi bu sapmayı dengeler).</li>
+      <li><strong>Hassas Değişkenlerin Kullanımı:</strong> Yaş, eğitim ve ülke gibi değişkenler bireysel ücret ayrımcılığı için değil, yalnızca makroekonomik piyasa kıyaslaması ve adil ücret bandı tasarımı için kullanılmalıdır.</li>
+    </ul>
+    <div class="konusma-notu"><strong>Kapanış Metni:</strong> Son olarak, sistemimizin sorumlu yapay zeka ilkeleri çerçevesinde kullanılabilmesi için üç kritik sınırlılığa dikkat çekiyoruz: Stack Overflow anketinin küresel ağlara entegre geliştiricileri daha fazla temsil etmesi, öz-beyana dayalı maaşlarda kur dalgalanmalarının yarattığı oynaklık ve demografik değişkenlerin etik kullanımı. Modelimizdeki ülke veya deneyim gibi değişkenler kesinlikle bireysel ayrımcılık aracı olarak değil, yalnızca şeffaf ve adil piyasa ücret bantları tasarlamak amacıyla kullanılmalıdır. Dinlediğiniz için teşekkür ederiz, şimdi canlı demomuza geçebilir ve sorularınızı yanıtlayabiliriz.</div>
+    <div class="ftr"><span>G08 Yazılım Sektörü Maaş Analizi · Teslim Paketi: G08_MaasAnalizi</span><span>Slayt 14 / 14</span></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,455 @@
+{
+  "reg_results": [
+    {
+      "Model": "Baseline (Medyan)",
+      "RMSE_log": 0.8682,
+      "MAE_log": 0.6314,
+      "R2": -0.0287,
+      "MAE_USD": 48679.0,
+      "RMSE_USD": 68580.0
+    },
+    {
+      "Model": "Ridge Regresyon",
+      "RMSE_log": 0.5068,
+      "MAE_log": 0.3628,
+      "R2": 0.6495,
+      "MAE_USD": 28953.0,
+      "RMSE_USD": 45951.0
+    },
+    {
+      "Model": "Random Forest",
+      "RMSE_log": 0.4912,
+      "MAE_log": 0.3439,
+      "R2": 0.6707,
+      "MAE_USD": 27887.0,
+      "RMSE_USD": 44960.0
+    },
+    {
+      "Model": "Gradient Boosting",
+      "RMSE_log": 0.483,
+      "MAE_log": 0.3313,
+      "R2": 0.6816,
+      "MAE_USD": 26746.0,
+      "RMSE_USD": 43567.0
+    }
+  ],
+  "best_reg_name": "Gradient Boosting",
+  "clf_results": [
+    {
+      "Model": "Baseline (En Sık)",
+      "Accuracy": 0.3195,
+      "F1_Weighted": 0.1547,
+      "F1_Macro": 0.1614,
+      "Confusion_Matrix": [
+        [
+          0,
+          0,
+          1427
+        ],
+        [
+          0,
+          0,
+          1397
+        ],
+        [
+          0,
+          0,
+          1326
+        ]
+      ]
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.7034,
+      "F1_Weighted": 0.7036,
+      "F1_Macro": 0.7036,
+      "Confusion_Matrix": [
+        [
+          1112,
+          266,
+          49
+        ],
+        [
+          258,
+          836,
+          303
+        ],
+        [
+          48,
+          307,
+          971
+        ]
+      ]
+    },
+    {
+      "Model": "Random Forest Clf",
+      "Accuracy": 0.6882,
+      "F1_Weighted": 0.6894,
+      "F1_Macro": 0.6894,
+      "Confusion_Matrix": [
+        [
+          1100,
+          286,
+          41
+        ],
+        [
+          302,
+          856,
+          239
+        ],
+        [
+          77,
+          349,
+          900
+        ]
+      ]
+    },
+    {
+      "Model": "Gradient Boosting Clf",
+      "Accuracy": 0.6978,
+      "F1_Weighted": 0.7,
+      "F1_Macro": 0.7001,
+      "Confusion_Matrix": [
+        [
+          1081,
+          305,
+          41
+        ],
+        [
+          273,
+          891,
+          233
+        ],
+        [
+          62,
+          340,
+          924
+        ]
+      ]
+    }
+  ],
+  "best_clf_name": "Logistic Regression",
+  "labels_order": [
+    "Düşük",
+    "Orta",
+    "Yüksek"
+  ],
+  "top_tree_importances": [
+    {
+      "Feature": "num__WB_GDP_PCAP_USD",
+      "Importance": 0.5859345173862565
+    },
+    {
+      "Feature": "num__Exp_Years",
+      "Importance": 0.15978048646668466
+    },
+    {
+      "Feature": "num__SGP_Carpani",
+      "Importance": 0.026559651474905348
+    },
+    {
+      "Feature": "cat__Remote_Group_In-person",
+      "Importance": 0.0122942050845202
+    },
+    {
+      "Feature": "cat__Country_Model_United States of America",
+      "Importance": 0.009988470602031431
+    },
+    {
+      "Feature": "skills__lang_PHP",
+      "Importance": 0.009874257687153273
+    },
+    {
+      "Feature": "skills__plat_Kubernetes",
+      "Importance": 0.008513971242972927
+    },
+    {
+      "Feature": "cat__OrgSize_Model_Less than 20 employees",
+      "Importance": 0.007399128843056866
+    },
+    {
+      "Feature": "skills__plat_Amazon_Web_Services_AWS",
+      "Importance": 0.006490377559267696
+    },
+    {
+      "Feature": "cat__OrgSize_Model_10,000 or more employees",
+      "Importance": 0.0055498629156683615
+    },
+    {
+      "Feature": "cat__Country_Model_Iran, Islamic Republic of...",
+      "Importance": 0.005360674691858523
+    },
+    {
+      "Feature": "skills__plat_Homebrew",
+      "Importance": 0.0051225197171162135
+    },
+    {
+      "Feature": "cat__OrgSize_Model_Just me - I am a freelancer, sole proprietor, etc.",
+      "Importance": 0.004523550533629536
+    },
+    {
+      "Feature": "cat__Remote_Group_Remote",
+      "Importance": 0.004425723743874017
+    },
+    {
+      "Feature": "cat__Country_Model_Other",
+      "Importance": 0.004359077587455249
+    },
+    {
+      "Feature": "skills__db_Elasticsearch",
+      "Importance": 0.0034847502385629667
+    },
+    {
+      "Feature": "cat__DevType_Model_Engineering manager",
+      "Importance": 0.00333918251624788
+    },
+    {
+      "Feature": "cat__DevType_Model_Academic researcher",
+      "Importance": 0.00320912845003695
+    },
+    {
+      "Feature": "skills__db_MySQL",
+      "Importance": 0.003194003795145529
+    },
+    {
+      "Feature": "cat__EdLevel_Model_Master’s degree (M.A., M.S., M.Eng., MBA, etc.)",
+      "Importance": 0.0030677771127697686
+    }
+  ],
+  "top_shap_features": [
+    {
+      "Feature": "num__WB_GDP_PCAP_USD",
+      "Mean_Abs_SHAP": 0.37747912267418404
+    },
+    {
+      "Feature": "num__Exp_Years",
+      "Mean_Abs_SHAP": 0.20296243106011871
+    },
+    {
+      "Feature": "num__SGP_Carpani",
+      "Mean_Abs_SHAP": 0.0475704824363032
+    },
+    {
+      "Feature": "skills__lang_PHP",
+      "Mean_Abs_SHAP": 0.0319892678173644
+    },
+    {
+      "Feature": "cat__Remote_Group_In-person",
+      "Mean_Abs_SHAP": 0.03185306115791161
+    },
+    {
+      "Feature": "cat__OrgSize_Model_Less than 20 employees",
+      "Mean_Abs_SHAP": 0.02990418736468425
+    },
+    {
+      "Feature": "skills__plat_Amazon_Web_Services_AWS",
+      "Mean_Abs_SHAP": 0.029203520048405856
+    },
+    {
+      "Feature": "skills__plat_Kubernetes",
+      "Mean_Abs_SHAP": 0.02778579032250093
+    },
+    {
+      "Feature": "cat__OrgSize_Model_10,000 or more employees",
+      "Mean_Abs_SHAP": 0.02652098424702944
+    },
+    {
+      "Feature": "cat__Country_Model_United States of America",
+      "Mean_Abs_SHAP": 0.025967781894273952
+    },
+    {
+      "Feature": "skills__plat_Homebrew",
+      "Mean_Abs_SHAP": 0.021636285455979058
+    },
+    {
+      "Feature": "cat__Remote_Group_Remote",
+      "Mean_Abs_SHAP": 0.02015192183993703
+    },
+    {
+      "Feature": "skills__db_MySQL",
+      "Mean_Abs_SHAP": 0.01845501517188142
+    },
+    {
+      "Feature": "cat__OrgSize_Model_20 to 99 employees",
+      "Mean_Abs_SHAP": 0.01646095201763677
+    },
+    {
+      "Feature": "skills__db_Redis",
+      "Mean_Abs_SHAP": 0.016007556582784455
+    },
+    {
+      "Feature": "num__AI_Daily",
+      "Mean_Abs_SHAP": 0.015173633384619896
+    },
+    {
+      "Feature": "skills__db_Microsoft_SQL_Server",
+      "Mean_Abs_SHAP": 0.014943680360727596
+    },
+    {
+      "Feature": "skills__lang_HTML_CSS",
+      "Mean_Abs_SHAP": 0.014204807161605278
+    },
+    {
+      "Feature": "cat__EdLevel_Model_Master’s degree (M.A., M.S., M.Eng., MBA, etc.)",
+      "Mean_Abs_SHAP": 0.013200316199672659
+    },
+    {
+      "Feature": "skills__lang_TypeScript",
+      "Mean_Abs_SHAP": 0.012612264162781396
+    }
+  ],
+  "top_skill_effects": [
+    {
+      "Skill_Col": "db_Elasticsearch",
+      "Ridge_Coef_Log": 0.0873,
+      "Pct_Salary_Effect": 9.12
+    },
+    {
+      "Skill_Col": "plat_Kubernetes",
+      "Ridge_Coef_Log": 0.0796,
+      "Pct_Salary_Effect": 8.28
+    },
+    {
+      "Skill_Col": "plat_Homebrew",
+      "Ridge_Coef_Log": 0.0779,
+      "Pct_Salary_Effect": 8.1
+    },
+    {
+      "Skill_Col": "db_Dynamodb",
+      "Ridge_Coef_Log": 0.0725,
+      "Pct_Salary_Effect": 7.52
+    },
+    {
+      "Skill_Col": "plat_Amazon_Web_Services_AWS",
+      "Ridge_Coef_Log": 0.0712,
+      "Pct_Salary_Effect": 7.38
+    },
+    {
+      "Skill_Col": "lang_TypeScript",
+      "Ridge_Coef_Log": 0.0697,
+      "Pct_Salary_Effect": 7.21
+    },
+    {
+      "Skill_Col": "db_Redis",
+      "Ridge_Coef_Log": 0.0684,
+      "Pct_Salary_Effect": 7.08
+    },
+    {
+      "Skill_Col": "lang_Rust",
+      "Ridge_Coef_Log": 0.0535,
+      "Pct_Salary_Effect": 5.49
+    },
+    {
+      "Skill_Col": "lang_Ruby",
+      "Ridge_Coef_Log": 0.0479,
+      "Pct_Salary_Effect": 4.91
+    },
+    {
+      "Skill_Col": "db_BigQuery",
+      "Ridge_Coef_Log": 0.0415,
+      "Pct_Salary_Effect": 4.24
+    },
+    {
+      "Skill_Col": "lang_Go",
+      "Ridge_Coef_Log": 0.0391,
+      "Pct_Salary_Effect": 3.98
+    },
+    {
+      "Skill_Col": "plat_Yarn",
+      "Ridge_Coef_Log": 0.0301,
+      "Pct_Salary_Effect": 3.05
+    },
+    {
+      "Skill_Col": "plat_NuGet",
+      "Ridge_Coef_Log": 0.0232,
+      "Pct_Salary_Effect": 2.34
+    },
+    {
+      "Skill_Col": "plat_Docker",
+      "Ridge_Coef_Log": 0.022,
+      "Pct_Salary_Effect": 2.23
+    },
+    {
+      "Skill_Col": "db_PostgreSQL",
+      "Ridge_Coef_Log": 0.0165,
+      "Pct_Salary_Effect": 1.67
+    },
+    {
+      "Skill_Col": "lang_Bash_Shell_all_shells",
+      "Ridge_Coef_Log": 0.0164,
+      "Pct_Salary_Effect": 1.65
+    },
+    {
+      "Skill_Col": "web_ASP_NET_Core",
+      "Ridge_Coef_Log": 0.0155,
+      "Pct_Salary_Effect": 1.56
+    },
+    {
+      "Skill_Col": "plat_Google_Cloud",
+      "Ridge_Coef_Log": 0.0125,
+      "Pct_Salary_Effect": 1.25
+    },
+    {
+      "Skill_Col": "plat_Make",
+      "Ridge_Coef_Log": 0.0109,
+      "Pct_Salary_Effect": 1.09
+    },
+    {
+      "Skill_Col": "lang_Kotlin",
+      "Ridge_Coef_Log": 0.0075,
+      "Pct_Salary_Effect": 0.76
+    }
+  ],
+  "bottom_skill_effects": [
+    {
+      "Skill_Col": "web_Node_js",
+      "Ridge_Coef_Log": -0.0282,
+      "Pct_Salary_Effect": -2.78
+    },
+    {
+      "Skill_Col": "db_MariaDB",
+      "Ridge_Coef_Log": -0.0293,
+      "Pct_Salary_Effect": -2.88
+    },
+    {
+      "Skill_Col": "db_Microsoft_SQL_Server",
+      "Ridge_Coef_Log": -0.031,
+      "Pct_Salary_Effect": -3.05
+    },
+    {
+      "Skill_Col": "lang_PowerShell",
+      "Ridge_Coef_Log": -0.0341,
+      "Pct_Salary_Effect": -3.35
+    },
+    {
+      "Skill_Col": "db_MongoDB",
+      "Ridge_Coef_Log": -0.036,
+      "Pct_Salary_Effect": -3.54
+    },
+    {
+      "Skill_Col": "lang_HTML_CSS",
+      "Ridge_Coef_Log": -0.042,
+      "Pct_Salary_Effect": -4.12
+    },
+    {
+      "Skill_Col": "lang_SQL",
+      "Ridge_Coef_Log": -0.0435,
+      "Pct_Salary_Effect": -4.26
+    },
+    {
+      "Skill_Col": "db_Oracle",
+      "Ridge_Coef_Log": -0.061,
+      "Pct_Salary_Effect": -5.91
+    },
+    {
+      "Skill_Col": "db_MySQL",
+      "Ridge_Coef_Log": -0.0645,
+      "Pct_Salary_Effect": -6.25
+    },
+    {
+      "Skill_Col": "lang_PHP",
+      "Ridge_Coef_Log": -0.0891,
+      "Pct_Salary_Effect": -8.53
+    }
+  ]
+}
